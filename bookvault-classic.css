@@ -1,4 +1,4 @@
-/* BookVault Classic · Pergamen · 1.0.0
+/* BookVault Classic · Pergamen · 1.0.1
    A meglévő UNIT3D téma fölé készült. A lista nézetet használd.
    Helyi használat: csak a bookvault.cc domainre érvényes stílusként.
    A színek, a tartalomszélesség és a sorköz itt állíthatók. */
@@ -216,7 +216,10 @@ body {
   color: var(--bv-ink);
   font: 12px/1.4 var(--bv-font);
 }
-body > header { position: relative; margin-bottom: 6px; background: var(--bv-paper) }
+body > header {
+  position: relative; width: 100%; max-width: var(--bv-width); box-sizing: border-box;
+  margin: 0 auto 6px; background: transparent;
+}
 body main { margin: 0 auto; max-width: var(--bv-width); padding: 8px; background: var(--bv-paper); box-sizing: border-box }
 body a { color: var(--bv-ink); text-underline-offset: 2px }
 body a:hover { color: var(--bv-red); text-decoration: underline }
@@ -251,7 +254,7 @@ body .top-nav :is(.ratio-bar__points,.ratio-bar__tokens) i { color: #825416 }
 body .top-nav :is(.ratio-bar__buffer,.ratio-bar__ratio) i { color: var(--bv-blue) }
 @media (min-width: 768px) {
   body .top-nav:not(.mobile) {
-    grid-template: "left left" 68px "right right" auto "menus menus" auto / 1fr auto;
+    grid-template: "left left" 68px "right right" auto "menus menus" auto / minmax(0,1fr) auto;
     position: relative;
   }
   body .top-nav__left { position: relative; height: 68px; align-items: center; justify-content: center }
@@ -267,18 +270,40 @@ body .top-nav :is(.ratio-bar__buffer,.ratio-bar__ratio) i { color: var(--bv-blue
     background: var(--bv-bar); border: var(--bv-edge); gap: 3px 10px; padding: 2px 9px;
   }
   body .top-nav .top-nav__ratio-bar, body .top-nav .top-nav__icon-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 12px; margin: 0; font-size: 11px }
+  /* A BookVault külön sávban tartja a statisztikát a profilkép mellett. */
+  body .top-nav:not(.mobile):has(> .top-nav__ratio-bar) {
+    grid-template: "left left" 68px "ratio-bar right" auto "menus menus" auto / minmax(0,1fr) auto;
+    gap: 0; box-sizing: border-box; padding-inline: 8px;
+  }
+  body .top-nav:not(.mobile) > .top-nav__ratio-bar {
+    grid-area: ratio-bar; align-self: stretch; justify-self: stretch; justify-content: space-evenly;
+    min-width: 0; width: auto; height: auto; box-sizing: border-box;
+    background: var(--bv-bar); border: var(--bv-edge); border-right: 0;
+    padding: 4px 8px; gap: 4px 10px;
+  }
+  body .top-nav:not(.mobile):has(> .top-nav__ratio-bar) > .top-nav__right {
+    grid-area: right; align-self: stretch; justify-self: stretch; border-left: 0;
+    min-height: 31px; height: auto; box-sizing: border-box; padding: 3px 8px 3px 1px;
+  }
   body .top-nav .top-nav__main-menus { margin: 5px 0 0; padding: 4px 0 }
   body .top-nav__dropdown { position: relative }
   body .top-nav__dropdown > ul { top: 100%; left: 0; right: auto }
   body .top-nav__icon-bar .top-nav__dropdown > ul, body .top-nav__main-menus .top-nav__dropdown:last-child > ul { right: 0; left: auto }
 }
-body .secondary-nav { background: var(--bv-paper); border-bottom: 1px dotted var(--bv-rule); box-shadow: none }
+body .secondary-nav { background: var(--bv-paper); border-bottom: 1px dotted var(--bv-rule); box-shadow: none; margin-inline: 8px }
 body :is(.nav-tab__link,.nav-tab--active__link) { padding: 4px 12px; font-size: 12px }
 body .nav-tab--active__link { color: var(--bv-red); font-weight: bold }
 body .alert { padding: 4px 8px; font-size: 11px; background: var(--bv-paper); color: var(--bv-ink) }
-body .special-event-alert .alert__content { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 3px 12px; font-variant-numeric: tabular-nums }
+body .special-event-alert .alert__content {
+  display: flex; justify-content: center; align-items: center;
+  flex-flow: row wrap !important; gap: 4px 32px !important; font-variant-numeric: tabular-nums;
+}
 body .special-event-alert strong { color: var(--bv-red) }
-body marquee { background: var(--bv-paper); color: var(--bv-muted); font: 11px/1.5 var(--bv-font) }
+body marquee, body > header .marquee {
+  background: var(--bv-paper); color: var(--bv-muted); font: 11px/1.5 var(--bv-font);
+}
+body > header .marquee { margin-inline: 8px; padding-block: 3px; border-bottom: 1px dotted var(--bv-rule) }
+body > header .marquee :is(a,span,strong,div) { font-size: 11px }
 
 /* Keresősáv és a szűrők. A megnyitást továbbra is az oldal kezeli. */
 body .page__torrents, body .torrent-search__component { gap: 7px; margin: 0; min-width: 0 }
@@ -305,7 +330,7 @@ body :is(.compact-search,.panel__actions) :is(.form__text,.form__select) {
   box-shadow: inset 1px 1px 1px #0001; border-radius: 1px;
 }
 body :is(.compact-search,.panel__actions) .form__select {
-  appearance: auto; background-image: none; padding-right: 2px;
+  appearance: auto; background-image: none; padding-right: 2px; min-width: 70px; line-height: normal;
 }
 body :is(.compact-search,.panel__actions) .form__label--floating {
   background: var(--bv-light); padding: 0 3px; left: 5px; top: -6px; font-size: 10px;
