@@ -1,4 +1,4 @@
-/* BookVault Classic · Pergamen · 1.2.0
+/* BookVault Classic · Pergamen · 1.2.1
    A meglévő UNIT3D téma fölé készült. A lista nézetet használd.
    Helyi használat: csak a bookvault.cc domainre érvényes stílusként.
    A színek, a tartalomszélesség és a sorköz itt állíthatók. */
@@ -796,7 +796,7 @@ body:has(> .alerts .special-event-alert) {
 body:has(> .alerts .special-event-alert) > header { order: -2; flex-shrink: 0; margin-bottom: 0 }
 body:has(> .alerts .special-event-alert) > main { width: 100%; min-width: 0 }
 body:has(> .alerts .special-event-alert) > footer { box-sizing: border-box }
-body > .alerts:has(.special-event-alert) { order: -1 }
+body > .alerts:has(.special-event-alert) { order: -1; background: transparent; box-shadow: none }
 body > header { z-index: 20 }
 body > header .top-nav { z-index: 3 }
 body > header :is(.secondary-nav,.marquee) {
@@ -870,66 +870,66 @@ body .secondary-nav .nav-tabsV2:has(> .nav-tab-menu:hover) > .nav-tab-menu:not(:
 }
 
 /* A böngésző összecsukott szűrőiből a kategória és a típus azonnal elérhető.
-   A szűrőgomb a teljes eredeti űrlapot nyitja. */
+   A szűrőgomb a teljes eredeti űrlapot nyitja. A kiválasztott jelölőnégyzetek láthatóak maradnak. */
 body main .torrent-search__component .torrent-search__filters {
   box-sizing: border-box; padding: 7px 10px 9px; border-block: 1px dotted var(--bv-rule);
   background: var(--bv-paper); border-radius: 0;
 }
-body .torrent-search__filters .compact-search__visible-default {
+body .torrent-search__component > .torrent-search__filters .compact-search__visible-default {
   display: flex; width: 100%; gap: 5px; align-items: center; justify-content: center;
 }
-body .torrent-search__filters .compact-search__visible-default > .form__group { flex: 1 1 auto; min-width: 0 }
-body .torrent-search__filters .compact-search__visible-default > button {
+body .torrent-search__component > .torrent-search__filters .compact-search__visible-default > .form__group { flex: 1 1 auto; min-width: 0 }
+body .torrent-search__component > .torrent-search__filters .compact-search__visible-default > button {
   display: inline-flex; gap: 6px; justify-content: center; align-items: center; width: auto; flex: none;
   padding: 4px 10px; height: 29px; font: bold 11px/1.2 var(--bv-font); border: var(--bv-edge); border-radius: 0;
 }
-body .torrent-search__filters .compact-search__visible-default > button::after { content: "Filters" }
-html:lang(hu) body .torrent-search__filters .compact-search__visible-default > button::after { content: "Szűrők" }
-body .torrent-search__filters .compact-search__visible-default > button:hover { color: var(--bv-red); background: var(--bv-hover) }
-body .torrent-search__filters .form__group :is(.form__text,.form__select,.form__fieldset) {
+body .torrent-search__component > .torrent-search__filters .compact-search__visible-default > button::after { content: "Filters" }
+html:lang(hu) body .torrent-search__component > .torrent-search__filters .compact-search__visible-default > button::after { content: "Szűrők" }
+body .torrent-search__component > .torrent-search__filters .compact-search__visible-default > button:hover { color: var(--bv-red); background: var(--bv-hover) }
+body .torrent-search__component > .torrent-search__filters .form__group :is(.form__text,.form__select,.form__fieldset) {
   border-radius: 0; border: var(--bv-edge); box-shadow: none;
 }
-body .torrent-search__filters .form__group .form__text:focus { border-color: var(--bv-blue) }
-body .torrent-search__filters .form__group .form__fieldset { background: var(--bv-light) }
-body .torrent-search__filters .form__fieldset .form__label { cursor: pointer }
-body .torrent-search__filters .form__fieldset .form__label:hover { color: var(--bv-red); text-decoration: underline }
+body .torrent-search__component > .torrent-search__filters .form__group .form__text:focus { border-color: var(--bv-blue) }
+body .torrent-search__component > .torrent-search__filters .form__group .form__fieldset { background: var(--bv-light) }
+body .torrent-search__component > .torrent-search__filters .form__fieldset .form__label { cursor: pointer }
+body .torrent-search__component > .torrent-search__filters .form__fieldset .form__label:hover { color: var(--bv-red); text-decoration: underline }
 @media (min-width: 900px) {
-  body .torrent-search__filters:has(> form[style*="display: none"] .form__fieldset-checkbox-container) {
+  body .torrent-search__component > .torrent-search__filters:has(> form[style*="display: none"] .form__fieldset-checkbox-container) {
     display: grid; grid-template-columns: minmax(0,1.8fr) minmax(285px,1fr);
     gap: 8px 18px; align-items: center;
   }
-  body .torrent-search__filters:has(> form[style*="display: none"] .form__fieldset-checkbox-container) > .compact-search__visible-default {
+  body .torrent-search__component > .torrent-search__filters:has(> form[style*="display: none"] .form__fieldset-checkbox-container) > .compact-search__visible-default {
     grid-area: 1 / 2; margin: 0; max-width: none; align-self: center;
   }
-  body .torrent-search__filters > form[style*="display: none"]:has(.form__fieldset-checkbox-container) {
+  body .torrent-search__component > .torrent-search__filters > form[style*="display: none"]:has(.form__fieldset-checkbox-container) {
     display: block !important; grid-area: 1 / 1; width: auto; margin: 0; padding: 0; min-width: 0;
   }
-  body .torrent-search__filters > form[style*="display: none"]:has(.form__fieldset-checkbox-container) > :not(:has(.form__fieldset-checkbox-container)),
-  body .torrent-search__filters > form[style*="display: none"] > div:has(.form__fieldset-checkbox-container) > :nth-child(n+3) {
+  body .torrent-search__component > .torrent-search__filters > form[style*="display: none"]:has(.form__fieldset-checkbox-container) > :not(:has(.form__fieldset-checkbox-container)),
+  body .torrent-search__component > .torrent-search__filters > form[style*="display: none"] > div:has(.form__fieldset-checkbox-container) > .form__group:nth-child(n+3 of .form__group):not(:has(input:checked)) {
     display: none;
   }
-  body .torrent-search__filters > form[style*="display: none"] > div:has(.form__fieldset-checkbox-container) {
+  body .torrent-search__component > .torrent-search__filters > form[style*="display: none"] > div:has(.form__fieldset-checkbox-container) {
     display: flex; align-items: stretch; flex-direction: column; gap: 3px; margin: 0;
   }
-  body .torrent-search__filters > form[style*="display: none"] > div:has(.form__fieldset-checkbox-container) > .form__group {
+  body .torrent-search__component > .torrent-search__filters > form[style*="display: none"] > div:has(.form__fieldset-checkbox-container) > .form__group {
     flex: none; display: block; min-width: 0; width: 100%; padding: 0; margin: 0;
   }
-  body .torrent-search__filters > form[style*="display: none"] .form__fieldset {
+  body .torrent-search__component > .torrent-search__filters > form[style*="display: none"] .form__fieldset {
     position: relative; padding: 0 0 0 78px; border: none; background: none;
   }
-  body .torrent-search__filters > form[style*="display: none"] .form__legend {
+  body .torrent-search__component > .torrent-search__filters > form[style*="display: none"] .form__legend {
     position: absolute; top: 2px; left: 0; padding: 0; margin: 0; color: var(--bv-red); width: auto;
   }
-  body .torrent-search__filters > form[style*="display: none"] .form__fieldset-checkbox-container {
+  body .torrent-search__component > .torrent-search__filters > form[style*="display: none"] .form__fieldset-checkbox-container {
     display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; max-height: none; overflow: visible;
   }
-  body .torrent-search__filters > form[style*="display: none"] .form__fieldset-checkbox-container .form__group {
+  body .torrent-search__component > .torrent-search__filters > form[style*="display: none"] .form__fieldset-checkbox-container .form__group {
     display: block; flex: none; width: auto; margin: 0; padding: 0; min-width: 0;
   }
-  body .torrent-search__filters > form[style*="display: none"] .form__label {
+  body .torrent-search__component > .torrent-search__filters > form[style*="display: none"] .form__label {
     display: flex; align-items: center; gap: 4px; white-space: normal; line-height: 20px;
   }
-  body .torrent-search__filters > form[style*="display: none"] .form__checkbox { margin: 0 }
+  body .torrent-search__component > .torrent-search__filters > form[style*="display: none"] .form__checkbox { margin: 0 }
 }
 
 /* Klasszikus lista. A cím és a borító közös mezőt alkot, a számok külön oszlopok. */
