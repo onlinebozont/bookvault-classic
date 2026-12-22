@@ -1,4 +1,4 @@
-/* BookVault Classic · Pergamen · 1.3.0
+/* BookVault Classic · Pergamen · 1.3.1
    A meglévő UNIT3D téma fölé készült. A lista nézetet használd.
    Helyi használat: csak a bookvault.cc domainre érvényes stílusként.
    A színek, a tartalomszélesség és a sorköz itt állíthatók. */
@@ -242,40 +242,48 @@ body .top-nav__main-menus .top-nav__dropdown > a {
   font: bold 13px/1.4 var(--bv-font); padding: 6px 9px;
   text-decoration: underline dotted var(--bv-red); text-underline-offset: 3px; border-radius: 0;
 }
-/* A logó főoldalhivatkozása a menüsor elejéről is elérhető.
-   Az első menüpont helyéhez igazodik, így a többi felirat hossza szabadon változhat. */
+/* A logó valódi főoldalhivatkozása a menüsor elejéről is elérhető.
+   A Home az első menüpont mellé igazodik, a helyét a menüsorban előre lefoglaljuk. */
+body .top-nav { --bv-home-width: 70px }
+body .top-nav .top-nav__main-menus > .top-nav__dropdown:first-child { anchor-name: --bv-first-menu }
+body .top-nav:has(.top-nav__main-menus > .top-nav__dropdown:first-child) a.top-nav__branding[href]::after {
+  position: absolute; position-anchor: --bv-first-menu; z-index: 4; box-sizing: border-box;
+  display: grid; place-items: center; margin: 0; padding: 6px 9px;
+  color: var(--bv-ink); font: bold 13px/1.4 var(--bv-font); white-space: nowrap;
+  text-transform: none; text-decoration: underline dotted var(--bv-red); text-underline-offset: 3px;
+  cursor: pointer; pointer-events: auto;
+}
+body .top-nav:has(.top-nav__main-menus) a.top-nav__branding:is(:hover,:focus-visible)::after {
+  color: var(--bv-red); background: var(--bv-even); text-decoration-style: solid;
+}
+body .top-nav a.top-nav__branding:focus-visible::after { outline: 2px solid var(--bv-blue); outline-offset: -2px }
+@media (min-width: 768px) {
+  /* A menü és a logó közös viszonyítási pontja a teljes fejléc. */
+  body .top-nav:not(.mobile) .top-nav__left,
+  body .top-nav:not(.mobile) a.top-nav__branding { position: static }
+  body .top-nav:not(.mobile) .top-nav__left::before,
+  body .top-nav:not(.mobile) .top-nav__left::after {
+    height: 68px; top: 0; bottom: auto; pointer-events: none;
+  }
+  body .top-nav:not(.mobile) .top-nav__left::before { left: 8px }
+  body .top-nav:not(.mobile) .top-nav__left::after { right: 8px }
+  body .top-nav:not(.mobile) .top-nav__left .quick-search { top: 19px; left: 15px }
+  body .top-nav:not(.mobile):has(a.top-nav__branding[href]) .top-nav__main-menus {
+    padding-inline-start: var(--bv-home-width);
+  }
+  body .top-nav:not(.mobile):has(.top-nav__main-menus > .top-nav__dropdown:first-child) a.top-nav__branding[href]::after {
+    content: "Home"; width: var(--bv-home-width); transform: translate(-100%,-50%);
+    left: calc(50% - 142px); top: calc(100% - 19px);
+    left: anchor(left, calc(50% - 142px)); top: anchor(center, calc(100% - 19px));
+  }
+}
 @supports (position-anchor: --bv-first-menu) {
-  body .top-nav {
-    --bv-home-width: 70px; --bv-home-text: "Home";
-  }
-  body .top-nav .top-nav__main-menus > .top-nav__dropdown:first-child { anchor-name: --bv-first-menu }
-  body .top-nav:has(.top-nav__main-menus > .top-nav__dropdown:first-child) a.top-nav__branding[href]::after {
-    content: var(--bv-home-text); position: absolute; position-anchor: --bv-first-menu; z-index: 4;
-    box-sizing: border-box; display: grid; place-items: center; margin: 0; padding: 6px 9px;
-    color: var(--bv-ink); font: bold 13px/1.4 var(--bv-font); white-space: nowrap;
-    text-transform: none; text-decoration: underline dotted var(--bv-red); text-underline-offset: 3px;
-    cursor: pointer; pointer-events: auto;
-  }
-  body .top-nav a.top-nav__branding:is(:hover,:focus-visible)::after {
-    color: var(--bv-red); background: var(--bv-even); text-decoration-style: solid;
-  }
-  body .top-nav a.top-nav__branding:focus-visible::after { outline: 2px solid var(--bv-blue); outline-offset: -2px }
-  @media (min-width: 768px) {
-    body .top-nav:not(.mobile):has(a.top-nav__branding[href]) .top-nav__main-menus {
-      padding-inline-start: var(--bv-home-width);
-    }
-    body .top-nav:not(.mobile) a.top-nav__branding[href]::after {
-      left: anchor(left); top: anchor(center); translate: -100% -50%; width: var(--bv-home-width);
-    }
-  }
-  @media (max-width: 767px) {
-    body .top-nav:not(.mobile):has(.top-nav__main-menus > .top-nav__dropdown:first-child) a.top-nav__branding[href]::after {
-      content: none;
-    }
-  }
+  body .top-nav.mobile { position: relative }
+  body .top-nav.mobile .top-nav__left, body .top-nav.mobile a.top-nav__branding { position: static }
   body .top-nav.mobile:has(a.top-nav__branding[href]) .top-nav__main-menus { padding-block-start: 42px }
-  body .top-nav.mobile a.top-nav__branding[href]::after {
-    left: anchor(left); top: anchor(top); translate: 0 -100%; padding: 12px 15px;
+  body .top-nav.mobile:has(.top-nav__main-menus > .top-nav__dropdown:first-child) a.top-nav__branding[href]::after {
+    content: "Home"; left: anchor(left, 12px); top: anchor(top, 96px);
+    transform: translateY(-100%); padding: 12px 15px;
   }
 }
 
