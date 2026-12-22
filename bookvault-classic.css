@@ -1,4 +1,4 @@
-/* BookVault Classic · Pergamen · 1.0.1
+/* BookVault Classic · Pergamen · 1.1.0
    A meglévő UNIT3D téma fölé készült. A lista nézetet használd.
    Helyi használat: csak a bookvault.cc domainre érvényes stílusként.
    A színek, a tartalomszélesség és a sorköz itt állíthatók. */
@@ -493,3 +493,261 @@ body .torrent-search--list__results .data-table tr > .torrent-search--list__form
   body main .torrent-search--list__results .data-table thead tr { flex-wrap: wrap }
 }
 
+/* Főoldal – a különálló böngésző és a teljes képernyős chat saját elrendezést használ. */
+body main.page__home {
+  --bv-frame: 1px solid #857260;
+  --bv-divider: 1px solid #bcae9c;
+  --bv-gap: 10px;
+  --bv-home-head: linear-gradient(#e7ded0, #d6c8b7);
+  --bv-chat-height: 284px;
+  width: 100%; padding-top: 4px; background: var(--bv-paper);
+}
+.page__home > article {
+  display: grid; grid-template-columns: minmax(0,1fr);
+  gap: var(--bv-gap); align-items: start;
+}
+.page__home > article > * { min-width: 0 }
+.page__home > article > .panelV2 {
+  border: var(--bv-frame); background: var(--bv-light);
+  box-shadow: inset 0 0 0 1px #fff9; border-radius: 0;
+}
+.page__home .panelV2 > :is(.panel__header,.panel__heading) {
+  padding: 3px 9px; gap: 4px 8px; min-height: 27px; box-sizing: border-box;
+  background: var(--bv-home-head); border-bottom: var(--bv-frame);
+  box-shadow: inset 0 1px #fff9; color: var(--bv-ink);
+}
+.page__home .panelV2 .panel__heading {
+  font: bold 12px/1.5 var(--bv-font); text-align: left; letter-spacing: normal;
+}
+.page__home .panel__header > .panel__heading { padding: 1px 0 }
+.page__home .panel__heading i { color: var(--bv-red); margin-right: 3px }
+.page__home .panelV2 > .panel__body { padding: 8px 10px; font: 12px/1.5 var(--bv-font) }
+.page__home .panel__header .panel__actions {
+  padding: 0; gap: 3px 6px; align-items: center; max-width: 100%; position: static;
+}
+.page__home .panel__header .panel__actions:is(:hover,:focus) { flex-direction: row; align-items: center }
+.page__home .panel__actions::before { display: none }
+.page__home .panel__actions .panel__action { display: block; font-size: 11px }
+.page__home .panel__action .form__button {
+  background: transparent; padding: 3px 4px; margin: 0; min-height: 22px;
+  font: bold 11px/1.35 var(--bv-font); color: var(--bv-blue); border-radius: 0;
+}
+.page__home .panel__action .form__button:hover { color: var(--bv-red); text-decoration: underline }
+.page__home .panel__action .form__standard-icon-button { width: 23px; height: 23px; font-size: 13px }
+.page__home .panel__actions .form__group { margin: 6px 0 1px }
+.page__home .panel__actions .form__select { height: 25px; padding-block: 2px; font-size: 11px }
+.page__home .panel__tabs {
+  padding: 0; background: var(--bv-row); border-bottom: var(--bv-divider);
+  min-width: 0; overflow-x: auto; scrollbar-width: thin;
+}
+.page__home .panel__tabs .panel__tab {
+  background: transparent; border: 0; border-right: var(--bv-divider); color: var(--bv-ink);
+  padding: 5px 12px; line-height: 16px; font-size: 11px; flex-shrink: 0;
+}
+.page__home .panel__tabs .panel__tab:hover { background: var(--bv-hover) }
+.page__home .panel__tabs .panel__tab--active {
+  background: var(--bv-light); color: var(--bv-red); font-weight: bold; box-shadow: inset 0 -2px var(--bv-red);
+}
+
+/* Az összecsukott hírsáv mellett elfér a kereső. Kinyitva a hírek teljes sort kapnak. */
+.page__home .blocks__news > .panel__header { min-height: 38px; border-bottom: 0 }
+.page__home .blocks__news .panel__heading::before {
+  content: ""; display: inline-block; vertical-align: middle; width: 20px; height: 20px;
+  margin-right: 7px; background: var(--bv-ebook) no-repeat center / contain;
+}
+.page__home .blocks__news .article-preview-wrapper { background: var(--bv-row); border-top: var(--bv-frame) }
+.page__home .article-preview { background: var(--bv-paper); border: var(--bv-divider); padding: 8px 12px; box-shadow: none }
+.page__home .article-preview__title { font: bold 13px/1.4 var(--bv-font) }
+.page__home .article-preview__published-date { font-size: 11px; color: var(--bv-muted) }
+.page__home > article > .compact-search {
+  margin: 0; width: 100%; max-width: none; box-sizing: border-box; padding: 5px 7px;
+  background: var(--bv-home-head); border: var(--bv-frame); border-radius: 0;
+}
+.page__home .compact-search .compact-search__visible-default {
+  width: 100%; max-width: none; margin: 0; gap: 5px; background: transparent;
+}
+.page__home .compact-search .compact-search__visible-default .form__text {
+  height: 28px; border: var(--bv-edge); border-radius: 0; padding: 4px 8px;
+}
+.page__home .compact-search .compact-search__visible-default > button {
+  min-width: 43px; height: 28px; border: var(--bv-frame); color: var(--bv-red);
+  background: linear-gradient(var(--bv-light),var(--bv-row)); display: grid; place-items: center;
+}
+.page__home .compact-search .compact-search__visible-default > button:hover { background: var(--bv-hover) }
+
+/* Az üzenetek egyenletes sorok. A név és az idő külön oszlopban olvasható. */
+.page__home .chatbox:not(.chatbox--fullscreen) { height: auto; align-self: stretch; display: flex; flex-direction: column }
+.page__home .chatbox:not(.chatbox--fullscreen) > .chatbox__chatroom {
+  height: var(--bv-chat-height); max-height: none; min-height: 0; flex: 1 1 var(--bv-chat-height);
+  grid-template-columns: minmax(0,1fr) auto; grid-template-rows: minmax(0,1fr) auto auto;
+}
+.page__home .chatbox__tab-delete-button { padding: 0; margin: 0 0 0 3px }
+.page__home .chatroom__messages--wrapper { min-height: 0; scrollbar-color: var(--bv-head) var(--bv-row); scrollbar-width: thin }
+.page__home .chatroom__messages { padding: 0; align-items: stretch; gap: 0 }
+.page__home .chatroom__messages > li { width: 100%; min-width: 0; background: var(--bv-light) }
+.page__home .chatroom__messages > li:nth-of-type(even) { background: var(--bv-row) }
+.page__home .chatroom__messages .chatbox-message {
+  display: grid; grid-template-areas: "aside header content menu";
+  grid-template-columns: 29px minmax(105px, 21%) minmax(0, 1fr) auto;
+  align-items: center; width: 100%; max-width: none; min-width: 0; margin: 0; padding: 3px 6px;
+  background: transparent; border: 0; border-bottom: 1px dotted #b7a792; border-radius: 0;
+}
+.page__home .chatbox-message .chatbox-message__aside { position: static; grid-area: aside; margin: 0; align-self: center }
+.page__home .chatbox-message__figure { margin: 0; line-height: 0 }
+.page__home .chatbox-message .chatbox-message__avatar { width: 23px; height: 23px; object-fit: cover; border-width: 1px }
+.page__home .chatbox-message .chatbox-message__header {
+  min-width: 0; align-items: flex-start; flex-direction: column; padding: 0 5px 0 1px; background: none;
+}
+.page__home .chatbox-message :is(.chatbox-message__address,.chatbox-message__time) {
+  padding: 0; margin: 0; font: 10px/1.35 var(--bv-font); overflow-wrap: anywhere;
+}
+.page__home .chatbox-message__address :is(a,span) { font: bold 11px/1.35 var(--bv-font) }
+.page__home .chatbox-message .chatbox-message__content {
+  min-width: 0; margin: 0; padding: 2px 6px; font: 12px/1.45 var(--bv-font); overflow-wrap: anywhere;
+  color: var(--bv-ink); background: transparent; border: 0; box-shadow: none;
+}
+.page__home .chatbox-message__content :is(p,div) { font-size: inherit; line-height: inherit; margin-block: 0 }
+.page__home .chatbox-message__content.bbcode-rendered img:not(.comparison__image) { max-width: min(100%,260px) !important }
+.page__home .chatroom__new-message { margin: 0; padding: 9px 7px 5px; background: var(--bv-band); border-top: var(--bv-divider) }
+.page__home .chatroom__new-message .form__group { margin: 0; min-width: 0 }
+.page__home .chatroom__new-message .form__textarea {
+  min-height: 32px; border: var(--bv-edge); border-radius: 0; padding: 7px 8px;
+  font: 12px/1.45 var(--bv-font); background: var(--bv-light); color: var(--bv-ink);
+}
+.page__home .chatroom__new-message .form__label { font-size: 11px; color: var(--bv-muted); background: var(--bv-light) }
+
+/* Könyvajánló. A feltöltött borító teljes egészében látható marad. */
+.page__home .blocks__random-media { align-self: stretch; display: flex; flex-direction: column; height: auto }
+.page__home .blocks__random-media > .panel__body {
+  flex: 1; display: grid; padding: 7px; background: var(--bv-band); min-width: 0;
+}
+.page__home .blocks__random-media .random-upload {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 9px; padding: 12px; box-sizing: border-box;
+  min-height: 0; height: auto; min-width: 0; width: 100%; color: var(--bv-ink);
+  background: linear-gradient(90deg, #f3ead9, var(--bv-light) 25%, var(--bv-light) 75%, #f3ead9);
+  border: var(--bv-divider); border-radius: 0; text-align: center; box-shadow: none;
+}
+.page__home .random-upload .random-upload__backdrop, .page__home .random-upload::before,
+.page__home .random-upload::after { display: none }
+.page__home .random-upload .random-upload__cover {
+  display: grid; align-items: center; justify-items: center; position: relative;
+  flex: none; width: 94px; height: 138px; max-width: 100%; min-width: 0;
+  background: transparent; box-shadow: none; overflow: visible; border-radius: 0;
+}
+.page__home .random-upload .random-upload__cover img {
+  display: block; width: auto; height: auto; max-width: 100%; max-height: 138px;
+  object-fit: contain; border-radius: 1px; outline: 1px solid #73533677; box-shadow: 2px 3px 4px #42280042;
+}
+.page__home .random-upload .random-upload__info {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  flex: 0 1 auto; gap: 5px; width: 100%; min-width: 0; max-width: none; padding: 0; text-shadow: none;
+}
+.page__home .random-upload .random-upload__category {
+  margin: 0; color: var(--bv-red); font: bold 10px/1.35 var(--bv-font);
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.page__home .random-upload .random-upload__title, .page__home .random-upload .random-upload__title a {
+  margin: 0; color: var(--bv-ink); font: bold 16px/1.17 Georgia,serif;
+  overflow-wrap: anywhere; letter-spacing: normal; text-decoration: none; text-shadow: none;
+  display: block; white-space: normal; max-height: none; overflow: visible;
+}
+.page__home .random-upload .random-upload__title a:hover { color: var(--bv-red); text-decoration: underline }
+.page__home .random-upload .random-upload__meta {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  margin: 1px 0; padding: 4px 0 1px; gap: 1px 9px; border-top: 1px dotted var(--bv-rule);
+}
+.page__home .random-upload__meta :is(div,dd,dt,time) {
+  font: 10px/1.4 var(--bv-font); margin: 0; color: var(--bv-muted); opacity: 1;
+}
+.page__home .random-upload__meta dd { color: var(--bv-ink); font-weight: bold }
+.page__home .random-upload .random-upload__button {
+  background: var(--bv-bar); border: var(--bv-frame); padding: 4px 12px; margin: 0;
+  border-radius: 1px; font: bold 11px/1.4 var(--bv-font); color: var(--bv-red);
+  min-height: 0; text-shadow: none; text-decoration: none; box-shadow: inset 0 1px #fff9;
+}
+.page__home .random-upload .random-upload__button:hover { background: var(--bv-hover); text-decoration: underline }
+
+/* Az online névsorban a színes rangikon mellett sötét felirat marad. */
+.page__home > article > .blocks__online { order: 2 }
+.page__home .blocks__online .panel__body { background: var(--bv-row); padding: 9px 12px }
+.page__home .blocks__online .panel__body > ul {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 12px !important;
+  list-style: none; padding: 0; margin: 0; font: 11px/1.55 var(--bv-font);
+}
+.page__home .blocks__online .panel__body > ul > :is(li,.user-tag) {
+  padding: 0 !important; min-width: 0; max-width: 100%; overflow-wrap: anywhere;
+}
+.page__home .blocks__online .panel__body hr { border: 0; border-top: 1px dotted var(--bv-rule); margin: 7px 0 }
+.page__home .blocks__online .user-tag, .page__home .blocks__online .user-tag__link {
+  font-size: 11px; line-height: 1.5; text-shadow: none;
+}
+.page__home .blocks__online .user-tag__link { -webkit-text-fill-color: var(--bv-blue) }
+.page__home .blocks__online ul:last-child .user-tag__link { -webkit-text-fill-color: var(--bv-ink) }
+.page__home :is(.blocks__online,.chatbox-message) .user-tag__link::before {
+  -webkit-text-fill-color: currentColor; display: inline-block; filter: brightness(.68);
+}
+.page__home .blocks__online .user-tag__link:hover { -webkit-text-fill-color: var(--bv-red) }
+
+/* A toplista saját táblázatát és az eredeti füleket használjuk. */
+.page__home .blocks__top-torrents .data-table-wrapper { padding: 5px; background: var(--bv-band); overflow-x: auto }
+.page__home .blocks__top-torrents .data-table { border-collapse: collapse; width: 100% }
+.page__home .blocks__top-torrents .data-table > tbody > tr:nth-child(odd) > td { background: var(--bv-light) }
+.page__home .blocks__top-torrents .data-table > tbody > tr:nth-child(even) > td { background: var(--bv-row) }
+.page__home .blocks__top-torrents .data-table > tbody > tr:hover > td { background: var(--bv-hover) }
+.page__home .blocks__top-torrents .torrent-search--list__format img {
+  width: 30px !important; height: 42px !important; max-width: 100%; object-fit: contain;
+  box-shadow: none; border-radius: 0;
+}
+@media (min-width: 768px) {
+  .page__home .blocks__top-torrents table.data-table { display: table; table-layout: auto }
+  .page__home .blocks__top-torrents .data-table > tbody { display: table-row-group }
+  .page__home .blocks__top-torrents .data-table > tbody > tr { display: table-row !important }
+  .page__home .blocks__top-torrents .data-table > tbody > tr > td {
+    display: table-cell !important; vertical-align: middle; text-align: center; font-size: 11px;
+    width: 1%; padding: 3px 7px; min-width: 32px; white-space: nowrap; border: var(--bv-frame);
+  }
+  .page__home .blocks__top-torrents .data-table > tbody > tr > .torrent-search--list__overview {
+    width: auto; text-align: left; white-space: normal; overflow-wrap: anywhere;
+  }
+  .page__home .blocks__top-torrents .torrent-search--list__overview > div {
+    display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; white-space: normal;
+  }
+  .page__home .blocks__top-torrents .torrent-search--list__name { flex-basis: 100%; min-width: 0; overflow-wrap: anywhere }
+  .page__home .blocks__top-torrents .data-table > tbody > tr > .torrent-search--list__age {
+    min-width: 80px; white-space: normal; width: 10%;
+  }
+  .page__home .blocks__top-torrents .data-table > tbody > tr > .torrent-search--list__format { min-width: 46px; padding: 2px 5px }
+  .page__home .blocks__top-torrents .torrent-search--list__format :is(a,figure,div):has(img) {
+    min-width: 0; min-height: 0; width: auto; height: auto; margin: auto; background: none;
+  }
+}
+@media (min-width: 950px) {
+  .page__home > article { grid-template-columns: repeat(10, minmax(0,1fr)) }
+  .page__home > article > * { grid-column: 1 / -1 }
+  .page__home > article > .blocks__news:has(> [style*="display: none"]):has(+ .compact-search) { grid-column: span 4 }
+  .page__home > article > .blocks__news:has(> [style*="display: none"]) + .compact-search { grid-column: span 6 }
+  .page__home > article:has(> .blocks__random-media) > .chatbox:not(.chatbox--fullscreen) { grid-column: span 7 }
+  .page__home > article:has(> .chatbox:not(.chatbox--fullscreen)) > .blocks__random-media { grid-column: span 3 }
+}
+@media (max-width: 949px) {
+  .page__home .blocks__random-media .random-upload { flex-direction: row; text-align: left }
+  .page__home .random-upload .random-upload__info { align-items: flex-start }
+  .page__home .random-upload .random-upload__meta { justify-content: flex-start }
+}
+@media (max-width: 700px) {
+  body main.page__home { --bv-gap: 7px; padding-inline: 5px }
+  .page__home .panel__header .panel__actions { flex-wrap: wrap; gap: 4px }
+  .page__home .panel__action .form__button { min-width: 28px; min-height: 29px }
+  .page__home .chatroom__messages .chatbox-message {
+    grid-template-columns: 28px minmax(0,1fr) auto; grid-template-areas: "aside header menu" "aside content content";
+  }
+  .page__home .chatbox-message .chatbox-message__header { flex-direction: row; flex-wrap: wrap; gap: 2px 7px; align-items: center }
+  .page__home .chatbox-message .chatbox-message__content { padding-inline: 1px }
+  .page__home .chatroom__users { max-width: 40vw; overflow-wrap: anywhere }
+  .page__home .blocks__random-media .random-upload { padding: 8px; gap: 10px }
+  .page__home .random-upload .random-upload__cover { width: 72px; height: 108px }
+  .page__home .random-upload .random-upload__cover img { max-height: 108px }
+  .page__home .random-upload .random-upload__title a { font-size: 15px }
+  .page__home .blocks__top-torrents .data-table-wrapper { padding: 0 }
+}
