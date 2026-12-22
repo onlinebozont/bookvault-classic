@@ -1,4 +1,4 @@
-/* BookVault Classic · Pergamen · 1.1.0
+/* BookVault Classic · Pergamen · 1.1.1
    A meglévő UNIT3D téma fölé készült. A lista nézetet használd.
    Helyi használat: csak a bookvault.cc domainre érvényes stílusként.
    A színek, a tartalomszélesség és a sorköz itt állíthatók. */
@@ -499,7 +499,7 @@ body main.page__home {
   --bv-divider: 1px solid #bcae9c;
   --bv-gap: 10px;
   --bv-home-head: linear-gradient(#e7ded0, #d6c8b7);
-  --bv-chat-height: 284px;
+  --bv-chat-height: 310px;
   width: 100%; padding-top: 4px; background: var(--bv-paper);
 }
 .page__home > article {
@@ -550,7 +550,7 @@ body main.page__home {
 }
 
 /* Az összecsukott hírsáv mellett elfér a kereső. Kinyitva a hírek teljes sort kapnak. */
-.page__home .blocks__news > .panel__header { min-height: 38px; border-bottom: 0 }
+.page__home .blocks__news > .panel__header { min-height: 39px; border-bottom: 0 }
 .page__home .blocks__news .panel__heading::before {
   content: ""; display: inline-block; vertical-align: middle; width: 20px; height: 20px;
   margin-right: 7px; background: var(--bv-ebook) no-repeat center / contain;
@@ -577,7 +577,7 @@ body main.page__home {
 
 /* Az üzenetek egyenletes sorok. A név és az idő külön oszlopban olvasható. */
 .page__home .chatbox:not(.chatbox--fullscreen) { height: auto; align-self: stretch; display: flex; flex-direction: column }
-.page__home .chatbox:not(.chatbox--fullscreen) > .chatbox__chatroom {
+.page__home .chatbox:not(.chatbox--fullscreen) .chatbox__chatroom {
   height: var(--bv-chat-height); max-height: none; min-height: 0; flex: 1 1 var(--bv-chat-height);
   grid-template-columns: minmax(0,1fr) auto; grid-template-rows: minmax(0,1fr) auto auto;
 }
@@ -750,4 +750,45 @@ body main.page__home {
   .page__home .random-upload .random-upload__cover img { max-height: 108px }
   .page__home .random-upload .random-upload__title a { font-size: 15px }
   .page__home .blocks__top-torrents .data-table-wrapper { padding: 0 }
+}
+
+/* A kezdőlap lábléce a táblák széleihez igazodik. */
+body > main.page__home ~ footer.footer {
+  position: static; box-sizing: border-box; width: calc(100% - 16px); max-width: calc(var(--bv-width) - 16px);
+  margin: 3px auto 12px; padding: 10px 13px 6px; border: var(--bv-edge);
+  color: var(--bv-ink); background: linear-gradient(var(--bv-row),var(--bv-band)); font: 11px/1.45 var(--bv-font);
+}
+.page__home ~ .footer .footer__wrapper {
+  display: grid; grid-template-columns: 1.65fr 1fr 1fr 1fr 1fr; gap: 12px; align-items: start;
+}
+.page__home ~ .footer .footer__section { min-width: 0; overflow-wrap: anywhere }
+.page__home ~ .footer .footer__section-title {
+  color: var(--bv-red); font: bold 12px/1.6 var(--bv-font); padding-bottom: 2px; border-bottom: 1px dotted var(--bv-rule);
+}
+.page__home ~ .footer .footer__section-title:has(.top-nav__site-logo) {
+  display: flex; align-items: center; gap: 6px; padding: 0; border: 0;
+}
+.page__home ~ .footer .footer__section-title:has(.top-nav__site-logo) > img { display: none }
+.page__home ~ .footer .footer__section-title:has(.top-nav__site-logo)::before {
+  content: ""; flex: 0 0 32px; height: 26px; background: var(--bv-emblem) no-repeat center / contain;
+}
+.page__home ~ .footer .top-nav__site-logo {
+  background: linear-gradient(90deg, var(--bv-ink) 48%, var(--bv-red) 48%);
+  background-clip: text; -webkit-text-fill-color: transparent; text-transform: none;
+  color: var(--bv-ink); font: bold 21px/1.2 Georgia,serif; letter-spacing: -.8px; text-shadow: none;
+}
+.page__home ~ .footer .footer__section p { margin: 4px 0; max-width: 35ch; color: var(--bv-muted) }
+.page__home ~ .footer .footer__section-list { margin: 5px 0 0; gap: 2px; font: 11px/1.4 var(--bv-font) }
+.page__home ~ .footer .footer__section-list :is(a,button):hover { color: var(--bv-red); text-decoration: underline }
+.page__home ~ .footer .footer__sub-footer {
+  box-sizing: border-box; width: 100%; margin-top: 9px; padding: 6px 0 0;
+  border-top: 1px solid var(--bv-rule); align-items: center; gap: 0 12px;
+}
+.page__home ~ .footer :is(.footer__stats,.footer__copyright,.footer__icons) { font: 10px/1.5 var(--bv-font); color: var(--bv-muted) }
+@media (max-width: 760px) {
+  .page__home ~ .footer .footer__wrapper { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px 16px }
+  .page__home ~ .footer .footer__section:first-child { grid-column: 1 / -1 }
+  .page__home ~ .footer .footer__section p { max-width: none }
+  .page__home ~ .footer .footer__section-list { gap: 6px; font-size: 12px }
+  .page__home ~ .footer .footer__sub-footer { gap: 5px; overflow-wrap: anywhere }
 }
