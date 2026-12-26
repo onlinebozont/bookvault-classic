@@ -1,4 +1,4 @@
-/* BookVault Classic · Pergamen · 1.4.2
+/* BookVault Classic · Pergamen · 1.5.0
    A meglévő UNIT3D téma fölé készült. A lista nézetet használd.
    Helyi használat: csak a bookvault.cc domainre érvényes stílusként.
    A színek, a tartalomszélesség és a sorköz itt állíthatók. */
@@ -1137,4 +1137,48 @@ body main .torrent-search--list__results tr:has(.torrent-icons:hover):not(:has(.
   max-width: none !important; object-fit: contain; box-sizing: border-box; margin: 0; padding: 4px !important;
   background: var(--bv-light); border: 1px solid var(--bv-muted); border-radius: 1px;
   box-shadow: 2px 4px 14px #23160866; z-index: 60; pointer-events: none;
+}
+
+/* Kétsoros fióksáv. A forgalmi adatok balra, a fióklinkek jobbra kerülnek. */
+@media (min-width: 930px) {
+  body header .top-nav:not(.mobile) > .top-nav__ratio-bar {
+    display: flex; flex-flow: row wrap; justify-content: flex-start; align-content: center;
+    gap: 0 15px; padding: 5px 12px; background: linear-gradient(var(--bv-paper),var(--bv-row));
+    font: 11px/20px var(--bv-font); font-variant-numeric: tabular-nums;
+  }
+  body header .top-nav:not(.mobile):has(> .top-nav__ratio-bar) > .top-nav__right {
+    background: linear-gradient(var(--bv-paper),var(--bv-row)); padding: 4px 11px 4px 0;
+  }
+  body header .top-nav .top-nav__profile-image { width: 34px; height: 34px; border: var(--bv-edge) }
+  body header .top-nav .top-nav__ratio-bar > li {
+    display: flex; align-items: center; gap: 4px; white-space: nowrap; min-height: 20px;
+    color: var(--bv-ink); font: inherit; margin: 0; padding: 0; order: 4;
+  }
+  body header .top-nav .top-nav__ratio-bar > li:nth-child(n+3):nth-child(-n+6) { order: 1 }
+  body header .top-nav .top-nav__ratio-bar > li:nth-child(-n+2) { order: 2 }
+  body header .top-nav .top-nav__ratio-bar > li:first-child { margin-left: auto; font-weight: bold }
+  body header .top-nav .top-nav__ratio-bar::after { content: ""; flex: 0 0 100%; height: 0; order: 3 }
+  body header .top-nav .top-nav__ratio-bar > li:last-child { margin-left: auto }
+  body header .top-nav .top-nav__ratio-bar > li > a {
+    font: bold 11px/18px var(--bv-font); color: var(--bv-blue); text-decoration: none; border: 0;
+  }
+  body header .top-nav .top-nav__ratio-bar > li > a:hover { color: var(--bv-red); text-decoration: underline }
+  body header .top-nav .top-nav__ratio-bar > li:nth-child(3) > a { color: var(--bv-up) }
+  body header .top-nav .top-nav__ratio-bar > li:nth-child(4) > a { color: var(--bv-down) }
+  body header .top-nav .top-nav__ratio-bar > li:nth-child(n+3):nth-child(-n+10) > i:first-child { display: none }
+  body header .top-nav .top-nav__ratio-bar > li::before { color: var(--bv-muted); font: 11px/18px var(--bv-font) }
+  body header .top-nav .top-nav__ratio-bar > li:nth-child(3)::before { content: "Up" }
+  body header .top-nav .top-nav__ratio-bar > li:nth-child(4)::before { content: "Down" }
+  body header .top-nav .top-nav__ratio-bar > li:nth-child(5)::before { content: "Buffer" }
+  body header .top-nav .top-nav__ratio-bar > li:nth-child(6)::before { content: "Ratio" }
+  body header .top-nav .top-nav__ratio-bar > li:nth-child(7)::before { content: "H&R" }
+  body header .top-nav .top-nav__ratio-bar > li:nth-child(8)::before { content: "Bonus" }
+  body header .top-nav .top-nav__ratio-bar > li:nth-child(9)::before { content: "FL tokens" }
+  body header .top-nav .top-nav__ratio-bar > li:nth-child(10)::before { content: "Invites" }
+  body header .top-nav .top-nav__ratio-bar > li:nth-child(2) { gap: 12px }
+  body header .top-nav .top-nav__ratio-bar > li:nth-child(2) a::after,
+  body header .top-nav .top-nav__ratio-bar > li:last-child a::after { margin-left: 4px; font: 11px/18px var(--bv-font) }
+  body header .top-nav .top-nav__ratio-bar a[href$="/notifications"]::after { content: "Notifications" }
+  body header .top-nav .top-nav__ratio-bar a[href$="/conversations"]::after { content: "Inbox" }
+  body header .top-nav .top-nav__ratio-bar a[href*="/two-factor-auth/"]::after { content: "2FA" }
 }
