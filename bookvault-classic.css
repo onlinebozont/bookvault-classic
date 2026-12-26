@@ -1,4 +1,4 @@
-/* BookVault Classic · Pergamen · 1.3.1
+/* BookVault Classic · Pergamen · 1.4.0
    A meglévő UNIT3D téma fölé készült. A lista nézetet használd.
    Helyi használat: csak a bookvault.cc domainre érvényes stílusként.
    A színek, a tartalomszélesség és a sorköz itt állíthatók. */
@@ -1039,4 +1039,103 @@ body main .torrent-search--list__results .torrent-search--list__name:hover { tex
   body main .torrent-search--list__results .torrent-search--list__uploader :is(a,span) {
     min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere;
   }
+}
+
+/* Világos pergamen sötét alaptéma mellett is. */
+html:root body main :is(.panel__heading,.panel__heading a,.panel__heading span,.panel__header h2,.panel__header h3,.panel__heading--centered),
+html:root body .top-nav__ratio-bar li:first-child :is(a,span,i),
+body main .data-table :is(th,td) time, body .secondary-nav .breadcrumbsV2 {
+  color: var(--bv-ink) !important; -webkit-text-fill-color: currentColor; text-shadow: none !important;
+}
+body main .panelV2 > .panel__header:not(.torrent-search__results > header) { background: var(--bv-title) }
+body main .panelV2 .form__label, body main .form__group .form__legend { color: var(--bv-ink) }
+body main .chatbox-message__content { min-width: 0; overflow-wrap: anywhere; color: var(--bv-ink) }
+body main .chatbox-message__content a { color: var(--bv-blue); overflow-wrap: anywhere }
+body .secondary-nav .nav-tab--active__link { text-decoration-color: var(--bv-red) }
+body main .torrent-search--list__buttons > div { flex-wrap: nowrap }
+
+/* Összefüggő menüsor és azonos méretű aktív lapok. */
+body header .top-nav__dropdown > ul {
+  background: var(--bv-light); color: var(--bv-ink); padding: 3px; border: 1px solid var(--bv-muted);
+  border-radius: 0; box-shadow: 2px 3px 7px #30251f33; gap: 0;
+}
+body header .top-nav__dropdown > ul > li :is(a,button) {
+  color: var(--bv-ink); padding: 6px 12px 6px 7px; font-size: 11px; min-height: 0; border-radius: 0;
+}
+body header .top-nav__dropdown > ul > li + li { border-top: 1px dotted var(--bv-band) }
+body header .top-nav__dropdown > ul > li :is(a,button):hover { background: var(--bv-hover); color: var(--bv-red) }
+@media (min-width:768px) {
+  body header .top-nav:not(.mobile) .top-nav__main-menus {
+    --bv-nav-edge: 1px solid #96806a;
+    background: linear-gradient(#dbcdbc,#bfab95); margin: 0; padding-block: 0; gap: 0;
+    border: var(--bv-nav-edge); border-top: none; box-shadow: inset 0 1px #fff7;
+  }
+  body header .top-nav:not(.mobile) .top-nav__main-menus > .top-nav__dropdown > a,
+  body header .top-nav:not(.mobile):has(.top-nav__main-menus > .top-nav__dropdown:first-child) a.top-nav__branding[href]::after {
+    box-sizing: border-box; margin: 0; padding: 0 19px; height: 30px; font: bold 12px/30px var(--bv-font);
+    color: var(--bv-ink); text-decoration: none; border-left: 1px solid #9a8773; box-shadow: inset 1px 0 #fff5;
+  }
+  body header .top-nav:not(.mobile) .top-nav__main-menus > li:last-child { border-right: 1px solid #9a8773 }
+  body header .top-nav:not(.mobile) .top-nav__main-menus > li:is(:hover,:focus-within) > a,
+  body:has(main.page__home) header .top-nav:not(.mobile) a.top-nav__branding[href]::after,
+  body header .top-nav:not(.mobile) a.top-nav__branding[href]:is(:hover,:focus-visible)::after,
+  body:has(main :is(.torrent-search__component,.torrent__info)) header .top-nav .top-nav__main-menus > li:first-child > a,
+  body:has(main[class*="forum"]) header .top-nav .top-nav__main-menus > li:nth-child(2) > a {
+    background: linear-gradient(#89362b,#64241e) !important; color: var(--bv-light) !important; text-shadow: none;
+  }
+  body header .top-nav__main-menus > li > a > div { color: inherit; line-height: 30px }
+  body header .top-nav .top-nav__main-menus > li > a > div::after {
+    content: ""; display: inline-block; vertical-align: middle; margin-left: 7px;
+    border: 3px solid transparent; border-bottom: none; border-top: 4px solid currentColor;
+  }
+}
+
+/* A borító adataiból a lista kategóriája és fájltípusa. */
+body main .torrent-search--list__results {
+  --bv-preview-width: min(230px,46vw,40dvh); --bv-preview-height: min(360px,60dvh);
+  --bv-symbol: "\f02d"; --bv-format: "";
+}
+body .torrent-search--list__format:has(img:is([title^="Audio" i],[alt="MP3" i],[alt="M4B" i])) { --bv-symbol: "\f025" }
+body .torrent-search--list__format:has(img:is([title^="Comic" i],[alt="CBZ" i],[alt="CBR" i])) { --bv-symbol: "\f518" }
+body .torrent-search--list__format:has(img[alt="EPUB" i]) { --bv-format: "EPUB" }
+body .torrent-search--list__format:has(img[alt="PDF" i]) { --bv-format: "PDF" }
+body .torrent-search--list__format:has(img[alt="AZW3" i]) { --bv-format: "AZW3" }
+body .torrent-search--list__format:has(img[alt="MOBI" i]) { --bv-format: "MOBI" }
+body .torrent-search--list__format:has(img[alt="M4B" i]) { --bv-format: "M4B" }
+body .torrent-search--list__format:has(img[alt="MP3" i]) { --bv-format: "MP3" }
+body .torrent-search--list__format:has(img[alt="CBZ" i]) { --bv-format: "CBZ" }
+body .torrent-search--list__format:has(img[alt="CBR" i]) { --bv-format: "CBR" }
+body main .torrent-search--list__results .torrent-search--list__format:has(img[alt][title])::before {
+  content: var(--bv-symbol); display: block; color: var(--bv-blue);
+  font: 900 22px/25px "Font Awesome 7 Pro","Font Awesome 7 Free","Font Awesome 6 Pro","Font Awesome 6 Free","Font Awesome 5 Pro","Font Awesome 5 Free",FontAwesome;
+}
+body main .torrent-search--list__results .torrent-search--list__format:has(img[alt][title])::after {
+  content: var(--bv-format); display: block; font: bold 10px/13px var(--bv-font); color: var(--bv-ink);
+}
+body main .torrent-search--list__results .torrent-search--list__format :is(div,a,figure):has(img[alt][title]) { display: contents !important }
+body main .torrent-search--list__results .torrent-search--list__format img[alt][title] { display: none !important }
+
+/* A pluszjel külön áll a hozzászólásoktól, és csak a hozzá tartozó képet mutatja. */
+body main .torrent-search--list__results .torrent-icons a[href$="#comments"]:has(:is([class*="plus"],[title="Be the first to comment"])) { display: none !important }
+body main .torrent-search--list__results tr:has(.torrent-search--list__format img[alt][title]) .torrent-icons {
+  display: inline-flex; align-items: center; pointer-events: none;
+}
+body main .torrent-search--list__results .torrent-icons > * { pointer-events: auto }
+body main .torrent-search--list__results tr:has(.torrent-search--list__format img[alt][title]) .torrent-icons::before {
+  content: "+"; display: inline-grid; place-items: center; flex: 0 0 15px; width: 15px; height: 15px;
+  box-sizing: border-box; border: 1px solid #163b5e; border-radius: 2px; background: var(--bv-blue);
+  color: white; font: bold 14px/13px Arial,sans-serif; cursor: zoom-in; pointer-events: auto; user-select: none;
+}
+body main .torrent-search--list__results tr:has(.torrent-icons:hover):not(:has(.torrent-icons > :hover)) .torrent-icons::before {
+  anchor-name: --bv-preview-button; background: var(--bv-red);
+}
+body main .torrent-search--list__results tr:has(.torrent-icons:hover):not(:has(.torrent-icons > :hover)) .torrent-search--list__format img[alt][title] {
+  display: block !important; position: fixed !important; position-anchor: --bv-preview-button;
+  inset: auto; left: 26vw; top: calc(50dvh - var(--bv-preview-height) / 2);
+  left: clamp(8px, calc(anchor(left, 26vw) + 23px), calc(100vw - var(--bv-preview-width) - 12px));
+  top: clamp(10px, calc(anchor(center, 50dvh) - var(--bv-preview-height) / 2), calc(100dvh - var(--bv-preview-height) - 10px));
+  width: var(--bv-preview-width) !important; height: auto !important; max-height: var(--bv-preview-height) !important;
+  max-width: none !important; object-fit: contain; box-sizing: border-box; margin: 0; padding: 4px !important;
+  background: var(--bv-light); border: 1px solid var(--bv-muted); border-radius: 1px;
+  box-shadow: 2px 4px 14px #23160866; z-index: 60; pointer-events: none;
 }
