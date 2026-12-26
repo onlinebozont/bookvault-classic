@@ -1,4 +1,4 @@
-/* BookVault Classic · Pergamen · 1.9.0
+/* BookVault Classic · Pergamen · 1.9.1
    A meglévő UNIT3D téma fölé készült. A lista nézetet használd.
    Helyi használat: csak a bookvault.cc domainre érvényes stílusként.
    A színek, a tartalomszélesség és a sorköz itt állíthatók. */
@@ -1349,6 +1349,9 @@ body main .sidebar2:has(.topic-posts) {
   & .post__figure { margin: 0 auto }
   & .post__avatar { display: block; width: 64px; max-width: 100%; height: auto; max-height: 76px; object-fit: contain; border-radius: 1px; border: var(--bv-edge); padding: 2px; background: var(--bv-light) }
   & .post__author { font-size: 12px; overflow-wrap: anywhere }
+  & .post__author a[href*="/users/"] { display: inline-block; filter: brightness(.62); text-shadow: none }
+  & > aside .panel__body .form__button { width: auto; min-width: 150px; margin-inline: auto }
+  & #forum_reply_form > .form__group { width: auto; flex: 0 0 auto }
   & .post__author-title { margin: 0; font: 11px/1.4 var(--bv-font); color: var(--bv-muted) }
   & .post__aside dl { margin: 0; font: 10px/1.35 var(--bv-font); color: var(--bv-muted) }
   & .post__aside dd { color: var(--bv-ink) }
