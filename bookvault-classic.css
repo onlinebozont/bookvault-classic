@@ -1,4 +1,4 @@
-/* BookVault Classic · Pergamen · 1.8.0
+/* BookVault Classic · Pergamen · 1.8.1
    A meglévő UNIT3D téma fölé készült. A lista nézetet használd.
    Helyi használat: csak a bookvault.cc domainre érvényes stílusként.
    A színek, a tartalomszélesség és a sorköz itt állíthatók. */
@@ -1141,12 +1141,13 @@ body main .torrent-search--list__results tr:has(.torrent-icons:hover):not(:has(.
 /* Balra a könyves fejléc, jobbra a profil és két sor adat. */
 @media (min-width: 930px) {
   body header .top-nav:not(.mobile):has(> .top-nav__ratio-bar) {
+    --bv-home-width: 100px;
     grid-template: "left right ratio-bar" auto "menus menus menus" auto / minmax(0,1fr) 78px 472px;
     align-items: center;
     & .top-nav__left { height: 88px; justify-content: flex-start; padding-left: clamp(12px,3vw,40px) }
     & .top-nav__left::before { content: none }
     & .top-nav__left::after {
-      right: 558px; width: clamp(50px,calc(100vw - 880px),180px); height: 88px; opacity: .48;
+      right: 558px; width: clamp(20px,calc(100vw - 912px),180px); height: 88px; opacity: .48;
       background-size: auto 72px;
     }
     & > .top-nav__right, & > .top-nav__ratio-bar {
@@ -1189,7 +1190,7 @@ body main .torrent-search--list__results tr:has(.torrent-icons:hover):not(:has(.
   body header .top-nav .top-nav__ratio-bar > li:nth-child(n+3):nth-child(-n+10) {
     flex: 0 0 25%; box-sizing: border-box; border-right: 1px dotted #b6a58e;
   }
-  body header .top-nav .top-nav__ratio-bar > li:is(:nth-child(6),:nth-child(10)) { border: none }
+  body header .top-nav .top-nav__ratio-bar > li:is(:nth-child(6),:nth-child(10)) { border: none !important }
   body header .top-nav .top-nav__ratio-bar > li:nth-child(3) i { color: var(--bv-up) }
   body header .top-nav .top-nav__ratio-bar > li:nth-child(4) i,
   body header .top-nav .top-nav__ratio-bar > li:nth-child(7) i { color: var(--bv-red) }
@@ -1270,11 +1271,13 @@ body main:has(a[href*="/torrents/download/"]):has(a[href$="/peers"]):not(:has(.t
 /* Fórumjegyzék – a számlálók és a legutóbbi hozzászólás közös oszlophatárokkal. */
 body main .sidebar2:has(.subforum-listings) {
   display: flex; flex-direction: column; gap: 8px;
-  & > :is(div,aside) { width: 100%; min-width: 0; gap: 8px }
+  & > :is(div,aside) { width: 100%; max-width: none !important; min-width: 0; gap: 8px; flex: none; box-sizing: border-box }
+  & > div:has(.subforum-listings) { display: grid; grid-template-columns: minmax(0,1fr); align-self: stretch }
+  & > div > .panelV2 { width: 100%; max-width: none; box-sizing: border-box }
   & > aside { display: grid; grid-template-columns: 2fr 1fr; align-items: stretch }
   & > aside .panel__body { padding: 6px }
   & > aside .key-value { display: flex; padding: 0; margin: 0 }
-  & > aside .key-value__group { flex: 1; padding: 10px; font-size: 12px }
+  & > aside .key-value__group { flex: 1; padding: 20px 10px; font-size: 12px }
   & > aside :is(form,p) { margin: 0; padding: 0 }
 }
 body main .panelV2:has(> .subforum-listings) {
