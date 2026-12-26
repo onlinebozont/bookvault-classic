@@ -1,4 +1,4 @@
-/* BookVault Classic · Pergamen · 1.6.0
+/* BookVault Classic · Pergamen · 1.7.0
    A meglévő UNIT3D téma fölé készült. A lista nézetet használd.
    Helyi használat: csak a bookvault.cc domainre érvényes stílusként.
    A színek, a tartalomszélesség és a sorköz itt állíthatók. */
@@ -1167,9 +1167,9 @@ body main .torrent-search--list__results tr:has(.torrent-icons:hover):not(:has(.
   body header .top-nav .top-nav__ratio-bar > li:nth-child(4) > a { color: var(--bv-down) }
   /* A név és a rangjelvény színét a BookVault kezeli. */
   body header .top-nav .top-nav__ratio-bar > li:first-child {
-    background: #362d27; padding: 1px 9px; border-radius: 2px; font-size: 12px;
+    background: transparent; padding: 1px 0; font-size: 12px;
   }
-  body header .top-nav .top-nav__ratio-bar > li:first-child a { font-size: 12px; text-shadow: none }
+  body header .top-nav .top-nav__ratio-bar > li:first-child a { font-size: 12px; text-shadow: none; filter: brightness(.67) }
   body header .top-nav .top-nav__ratio-bar > li:not(:first-child) i {
     width: 15px; text-align: center; font-size: 13px; vertical-align: middle;
   }
@@ -1194,4 +1194,52 @@ body main .torrent-search--list__results tr:has(.torrent-icons:hover):not(:has(.
   body header .top-nav .top-nav__ratio-bar > li:last-child[title]:is(:hover,:focus-within)::after {
     right: 0; left: auto;
   }
+}
+
+
+/* Könyvadatlap – a böngészőlista és a rangszínek külön maradnak. */
+body main:has(a[href*="/torrents/download/"]):has(a[href$="/peers"]):not(:has(.torrent-search__component)) {
+  & :is(h1,h2,h3,h4,dt,dd,time,[role="tab"]) {
+    color: var(--bv-ink) !important; text-shadow: none; opacity: 1;
+  }
+  & h1 {
+    font: bold clamp(18px,2vw,23px)/1.22 Georgia,serif !important;
+    color: var(--bv-red) !important; margin: 0 0 8px; overflow-wrap: anywhere;
+  }
+  & h2:not(.panel__heading) { font: bold 18px/1.3 Georgia,serif }
+  & :is(h1,h2,h3,h4,dd) > :is(span,strong):not([style]) { color: inherit !important }
+  & :is(h2,h3,h4):has(~ dl), & [class*="title"]:not(a,button) { color: var(--bv-ink) !important }
+  & li a:is([href*="typeIds"],[href*="categoryIds"]) {
+    background: var(--bv-bar) !important; color: var(--bv-ink) !important;
+    border: var(--bv-edge) !important; border-radius: 2px; padding: 3px 7px;
+    font: bold 11px/1.4 var(--bv-font);
+  }
+  & li time { color: var(--bv-muted) !important }
+  /* Egyetlen közös keret az öt mutató körül. */
+  & :has(> a[href$="/peers"]):has(> a[href$="/history"]) {
+    background: var(--bv-band) !important; border: var(--bv-edge);
+    gap: 1px; padding: 0; border-radius: 0; box-shadow: none;
+    & > :is(div,a,span,section) {
+      background: var(--bv-bar) !important; color: var(--bv-ink) !important;
+      padding: 7px 10px; border: 0; border-radius: 0; box-shadow: none;
+      min-width: 0; font: 11px/1.4 var(--bv-font);
+    }
+    & > :first-child:nth-last-child(5) { background: var(--bv-red) !important; color: var(--bv-light) !important }
+    & > a[href$="/peers"] { color: var(--bv-up) !important }
+    & > a[href$="/peers"] ~ a[href$="/peers"] { color: var(--bv-down) !important }
+    & > a[href$="/history"] { color: var(--bv-blue) !important }
+    & > a:hover { background: var(--bv-hover) !important }
+    & > * * { color: inherit !important; opacity: 1; text-shadow: none }
+    & > * > :last-child { font: bold 16px/1.35 var(--bv-font); font-variant-numeric: tabular-nums }
+  }
+  & :has(> dl):has(.bbcode-rendered) { padding: 14px; background: var(--bv-row) }
+  & dt { font: bold 11px/1.6 var(--bv-font); color: var(--bv-muted) !important }
+  & dd { font: 12px/1.5 var(--bv-font) }
+  & .bbcode-rendered { box-sizing: border-box; padding: 12px 15px; font: 13px/1.6 var(--bv-font); overflow-wrap: anywhere }
+  & :is(button[aria-expanded],button[class*="description"],button[class*="expand"],[role="tab"][aria-selected="true"]) {
+    color: var(--bv-red) !important; font-weight: bold; opacity: 1;
+  }
+  & [role="tab"][aria-selected="true"] { background: var(--bv-paper); box-shadow: inset 0 2px var(--bv-red) }
+  & .panel__heading i { color: var(--bv-red) }
+  & :has(> a[href*="/torrents/download/"]) button:not(dialog *) { font-size: 12px }
 }
