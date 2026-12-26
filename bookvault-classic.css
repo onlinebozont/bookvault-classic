@@ -1,4 +1,4 @@
-/* BookVault Classic · Pergamen · 1.10.0
+/* BookVault Classic · Pergamen · 1.10.1
    A meglévő UNIT3D téma fölé készült. A lista nézetet használd.
    Helyi használat: csak a bookvault.cc domainre érvényes stílusként.
    A színek, a tartalomszélesség és a sorköz itt állíthatók. */
@@ -1415,7 +1415,18 @@ body main .sidebar2:has(.topic-posts) {
   body main .bbcode-rendered pre, body main .data-table-wrapper { max-width: 100%; overflow-x: auto }
   body main.page__home .panel__header { display: flex; flex-wrap: wrap; padding: 6px; justify-content: space-between }
   body main.page__home .chatroom__messages .chatbox-message { padding-block: 7px; font-size: 13px }
-  body main.page__home .chatbox-message__content { font: 13px/1.55 var(--bv-font) }
+  body main.page__home .chatroom__messages--wrapper { min-width: 0; max-width: 100%; overflow-x: hidden }
+  body main.page__home .chatroom__messages :is(li,.chatbox-message,.chatbox-message__content,.chatbox-message__header) {
+    max-width: 100%; min-width: 0; box-sizing: border-box;
+  }
+  body main.page__home .chatbox-message__content {
+    font: 13px/1.55 var(--bv-font); overflow-wrap: anywhere;
+    & :is(a,span,p,div) { white-space: normal; overflow-wrap: anywhere; max-width: 100% }
+    & :is(pre,table) { display: block; max-width: 100%; overflow-x: auto }
+    & :is(img,iframe,video) { max-width: 100% !important; height: auto }
+  }
+  body main.page__home .chatroom__new-message .form__textarea { min-height: 44px; font-size: 16px }
+  body main.page__home .form__group .form__text { font-size: 16px; height: 40px }
   body main.page__home .panel__action .form__button { min-height: 36px; min-width: 36px }
   body > footer.footer .footer__section-list :is(a,button) { display: inline-block; padding-block: 6px; font-size: 13px }
   body > footer.footer .footer__sub-footer { flex-wrap: wrap }
