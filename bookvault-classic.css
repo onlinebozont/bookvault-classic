@@ -1,4 +1,4 @@
-/* BookVault Classic · Pergamen · 1.4.1
+/* BookVault Classic · Pergamen · 1.4.2
    A meglévő UNIT3D téma fölé készült. A lista nézetet használd.
    Helyi használat: csak a bookvault.cc domainre érvényes stílusként.
    A színek, a tartalomszélesség és a sorköz itt állíthatók. */
@@ -1084,10 +1084,9 @@ body header .top-nav__dropdown > ul > li :is(a,button):hover { background: var(-
     background: linear-gradient(#89362b,#64241e) !important; color: var(--bv-light) !important; text-shadow: none;
   }
   body header .top-nav__main-menus > li > a > div { color: inherit; line-height: 30px }
-  body header .top-nav .top-nav__main-menus > li > a > div::after {
-    content: ""; display: inline-block; vertical-align: middle; margin-left: 7px;
-    border: 3px solid transparent; border-bottom: none; border-top: 4px solid currentColor;
-  }
+  body header .top-nav .top-nav__main-menus > li > a > div::after { content: none !important }
+  body header .top-nav .top-nav__main-menus > li > ul > li > a { line-height: 16px; height: auto; padding-block: 4px }
+  body header .top-nav .top-nav__main-menus > li > ul > li > a i { height: 20px; line-height: 20px }
 }
 
 /* A borító adataiból a lista kategóriája és fájltípusa. */
