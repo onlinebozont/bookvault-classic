@@ -1,4 +1,4 @@
-/* BookVault Classic · Pergamen · 1.7.0
+/* BookVault Classic · Pergamen · 1.7.1
    A meglévő UNIT3D téma fölé készült. A lista nézetet használd.
    Helyi használat: csak a bookvault.cc domainre érvényes stílusként.
    A színek, a tartalomszélesség és a sorköz itt állíthatók. */
@@ -1202,13 +1202,21 @@ body main:has(a[href*="/torrents/download/"]):has(a[href$="/peers"]):not(:has(.t
   & :is(h1,h2,h3,h4,dt,dd,time,[role="tab"]) {
     color: var(--bv-ink) !important; text-shadow: none; opacity: 1;
   }
-  & h1 {
+  & h1, & h1 > span {
     font: bold clamp(18px,2vw,23px)/1.22 Georgia,serif !important;
     color: var(--bv-red) !important; margin: 0 0 8px; overflow-wrap: anywhere;
   }
   & h2:not(.panel__heading) { font: bold 18px/1.3 Georgia,serif }
   & :is(h1,h2,h3,h4,dd) > :is(span,strong):not([style]) { color: inherit !important }
-  & :is(h2,h3,h4):has(~ dl), & [class*="title"]:not(a,button) { color: var(--bv-ink) !important }
+  & :has(> dl):has(.bbcode-rendered) {
+    & :is(h2,h3):first-child, & [class*="title"]:not(a,button) {
+      color: var(--bv-ink) !important; font: bold 18px/1.35 Georgia,serif !important;
+    }
+    & button:not(.bbcode-rendered *,dialog *), & button:not(.bbcode-rendered *,dialog *) span {
+      color: var(--bv-blue) !important; font: bold 12px/1.5 var(--bv-font); opacity: 1;
+    }
+    & button:not(.bbcode-rendered *,dialog *):hover { text-decoration: underline }
+  }
   & li a:is([href*="typeIds"],[href*="categoryIds"]) {
     background: var(--bv-bar) !important; color: var(--bv-ink) !important;
     border: var(--bv-edge) !important; border-radius: 2px; padding: 3px 7px;
@@ -1241,5 +1249,7 @@ body main:has(a[href*="/torrents/download/"]):has(a[href$="/peers"]):not(:has(.t
   }
   & [role="tab"][aria-selected="true"] { background: var(--bv-paper); box-shadow: inset 0 2px var(--bv-red) }
   & .panel__heading i { color: var(--bv-red) }
-  & :has(> a[href*="/torrents/download/"]) button:not(dialog *) { font-size: 12px }
+  & :is(aside, :has(> a[href*="/torrents/download/"])) button:not(dialog *) {
+    font: bold 11px/1.35 var(--bv-font); padding: 6px; min-height: 34px;
+  }
 }
