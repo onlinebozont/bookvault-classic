@@ -1,4 +1,4 @@
-/* BookVault Classic · Pergamen · 1.9.1
+/* BookVault Classic · Pergamen · 1.10.0
    A meglévő UNIT3D téma fölé készült. A lista nézetet használd.
    Helyi használat: csak a bookvault.cc domainre érvényes stílusként.
    A színek, a tartalomszélesség és a sorköz itt állíthatók. */
@@ -1371,5 +1371,113 @@ body main .sidebar2:has(.topic-posts) {
     & .post { grid-template-columns: 152px minmax(0,1fr) }
     & .post__author { order: -1; margin-bottom: 2px }
     & .post__author-join { border-top: 1px dotted #b6a58e; padding-top: 3px }
+  }
+}
+
+/* Telefonos nézet – a menü nyitását és a szűrőket továbbra is a BookVault kezeli. */
+@media (max-width:767px) {
+  body { --bv-tap: 42px; -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+  body > :is(header,main,footer,.alerts), body main :is(.panelV2,.panel__body,.panel__header,.form__group,.sidebar2,.sidebar2 > *) {
+    box-sizing: border-box; max-width: 100%; min-width: 0;
+  }
+  body header .top-nav { background: linear-gradient(var(--bv-light),var(--bv-row)); border-bottom: 2px solid var(--bv-red); padding-inline: 9px }
+  body header .top-nav__toggle { width: 44px; height: 42px; background: var(--bv-bar); border: var(--bv-edge); border-radius: 3px; font-size: 18px }
+  body header .top-nav__left { min-width: 0; gap: 5px }
+  body header .top-nav.mobile { max-height: 100dvh; overscroll-behavior: contain; padding-block: 5px; gap: 5px }
+  body header .top-nav.mobile .top-nav__ratio-bar {
+    display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0;
+    width: 100%; padding: 0; margin: 0; box-sizing: border-box; background: var(--bv-light); border: var(--bv-edge);
+    font: 12px/1.45 var(--bv-font); font-variant-numeric: tabular-nums;
+    & > li { display: flex; padding: 3px 4px; min-height: 32px; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap; margin: 0; border-bottom: 1px solid var(--bv-band); box-sizing: border-box }
+    & > li:first-child { grid-column: span 2; justify-content: start; padding-left: 9px; font-weight: bold; filter: brightness(.65) }
+    & > li:nth-child(2) { gap: 0; flex-wrap: nowrap; justify-content: space-evenly }
+    & > li:nth-child(2) a, & > li:last-child a { display: grid; place-items: center; min-height: 34px; min-width: 32px; color: var(--bv-blue) }
+    & > li:last-child { grid-column: 4; grid-row: 1 }
+    & > li:nth-child(n+3):nth-child(-n+6) { grid-column: span 2; background: var(--bv-row) }
+    & > li:nth-child(3) { color: var(--bv-up) }
+    & > li:nth-child(4) { color: var(--bv-down) }
+  }
+  body header .top-nav.mobile .top-nav__main-menus { background: var(--bv-paper); border: var(--bv-edge); margin: 0 }
+  body header .top-nav.mobile .top-nav__main-menus > li > a, body header .top-nav.mobile a.top-nav__branding[href]::after {
+    box-sizing: border-box; padding: 11px 12px; min-height: 42px; font: bold 14px/20px var(--bv-font); margin: 0; text-decoration: none; color: var(--bv-red); border-top: 1px solid var(--bv-band);
+  }
+  body header .top-nav.mobile .top-nav__dropdown > ul { margin: 0; border: 0; background: var(--bv-row) }
+  body header .top-nav.mobile .top-nav__dropdown > ul > li :is(a,button) { font-size: 13px; padding-block: 12px; min-height: 42px; box-sizing: border-box }
+  body header .secondary-nav .nav-tabsV2 { max-width: 100%; flex-wrap: wrap; justify-content: center; gap: 0 }
+  body .secondary-nav :is(.nav-tab__link,.nav-tab--active__link) { padding: 9px 10px; font-size: 13px }
+  body .alerts .special-event-alert { padding: 5px }
+  body .special-event-alert .alert__content > div { max-width: 100%; box-sizing: border-box; white-space: normal; text-align: center }
+  body main :is(input.form__text,textarea,select.form__select,.bbcode-input__input) { font-size: 16px; max-width: 100%; min-width: 0; box-sizing: border-box }
+  body main :is(.panel__actions,.panel__header,.panel__tabs) { flex-wrap: wrap; min-width: 0; gap: 5px }
+  body main :is(.form__button,.pagination a) { min-height: 36px; box-sizing: border-box }
+  body main :is(.bbcode-rendered,.chatbox-message__content) { overflow-wrap: anywhere; min-width: 0 }
+  body main .bbcode-rendered :is(img,video,iframe) { max-width: 100% }
+  body main .bbcode-rendered pre, body main .data-table-wrapper { max-width: 100%; overflow-x: auto }
+  body main.page__home .panel__header { display: flex; flex-wrap: wrap; padding: 6px; justify-content: space-between }
+  body main.page__home .chatroom__messages .chatbox-message { padding-block: 7px; font-size: 13px }
+  body main.page__home .chatbox-message__content { font: 13px/1.55 var(--bv-font) }
+  body main.page__home .panel__action .form__button { min-height: 36px; min-width: 36px }
+  body > footer.footer .footer__section-list :is(a,button) { display: inline-block; padding-block: 6px; font-size: 13px }
+  body > footer.footer .footer__sub-footer { flex-wrap: wrap }
+
+  /* Böngészőlista – külön oszlop a műveleteknek, az alsó sorban a számok és a méret. */
+  body main .torrent-search__component > .torrent-search__filters { padding: 6px }
+  body main .torrent-search__component > .torrent-search__filters .compact-search__visible-default > :is(button,.form__group input) { height: var(--bv-tap) }
+  body main .torrent-search__component .form__fieldset { min-width: 0; max-width: 100%; box-sizing: border-box }
+  body main .torrent-search--list__results {
+    & tr.torrent-search--list__no-poster-row:not(:has(.torrent-search--list__rating)) {
+      display: grid; grid-template-columns: 44px minmax(0,1fr) repeat(3,minmax(27px,9%)) minmax(74px,18%) 42px;
+      grid-template-areas: "format overview overview overview overview overview buttons" "age age seeders leechers completed size buttons";
+      padding: 0; gap: 0; border-bottom: var(--bv-edge);
+    }
+    & .data-table tr > td.torrent-search--list__format { width: auto; padding: 4px 0; text-align: center; white-space: nowrap; justify-items: center }
+    & .data-table tr > td.torrent-search--list__format::after { white-space: nowrap; text-align: center; width: 100% }
+    & .data-table tr > td.torrent-search--list__overview { padding: 7px 4px; min-width: 0 }
+    & .torrent-search--list__name { font: bold 13px/1.45 var(--bv-font); white-space: normal; overflow-wrap: anywhere; text-decoration: none }
+    & .torrent-search--list__overview > div { gap: 5px 7px }
+    & .data-table tr > td.torrent-search--list__buttons { width: auto; padding: 0; border-left: 1px solid #c2b19d }
+    & .torrent-search--list__buttons > div { display: flex; flex-direction: column; min-width: 0; align-items: center; gap: 0 }
+    & .torrent-search--list__buttons :is(button,a) { display: grid; place-items: center; width: 40px; min-height: 39px; padding: 0; font-size: 16px }
+    & .data-table tr > td:is(.torrent-search--list__age,.torrent-search--list__size,.torrent-search--list__seeders,.torrent-search--list__leechers,.torrent-search--list__completed) {
+      border-top: 1px dotted #b2a08a; font-size: 11px; align-content: center; min-height: 30px; white-space: nowrap; padding: 1px; box-sizing: border-box;
+    }
+    & .data-table tr > td.torrent-search--list__age { white-space: normal }
+    & tr:has(.torrent-search--list__format img[alt][title]) .torrent-icons::before { width: 28px; height: 28px; flex-basis: 28px; font-size: 18px }
+  }
+  /* Könyvadatlap és fórum. */
+  body main:has(a[href*="/torrents/download/"]):has(a[href$="/peers"]):not(:has(.torrent-search__component)) {
+    & :is(aside,figure,[class*="cover"],[class*="poster"]) img:not(.bbcode-rendered *) { max-height: 210px; max-width: 100%; object-fit: contain }
+    & :has(> a[href$="/peers"]):has(> a[href$="/history"]) {
+      display: grid; grid-template-columns: repeat(6,minmax(0,1fr));
+      & > * { grid-column: span 3; text-align: center }
+      & > :nth-last-child(-n+3) { grid-column: span 2 }
+      & > :first-child:nth-last-child(4) ~ *, & > :first-child:nth-last-child(4) { grid-column: span 3 }
+    }
+    & :has(> dl):has(.bbcode-rendered) { padding: 9px; overflow-wrap: anywhere }
+    & .bbcode-rendered { padding: 10px; font-size: 14px }
+    & :is(aside,:has(> a[href*="/torrents/download/"])) button:not(dialog *) { min-height: 42px; font-size: 12px }
+  }
+  body main .subforum-listings .subforum-listing {
+    grid-template-columns: 32px auto minmax(0,1fr); padding: 6px;
+    & .subforum-listing__link { font-size: 14px }
+    & .subforum-listing__latest-topic { border-top: 1px dotted var(--bv-rule); padding: 6px 8px; grid-template-columns: auto minmax(0,1fr); overflow-wrap: anywhere }
+    & .subforum-listing__latest-heading { white-space: normal }
+    & .subforum-listing__latest-link { font-size: 13px }
+  }
+  body main .sidebar2:has(.topic-posts) {
+    & .post__content { font-size: 14px; padding: 12px }
+    & .post__header { gap: 3px; font-size: 12px }
+    & .post__toolbar :is(button,a) { min-height: 40px }
+    & .post__toolbar-overflow { padding: 10px 14px }
+    & .bbcode-input__tab-label { padding: 14px 12px; font-size: 13px }
+    & textarea { font-size: 16px }
+  }
+}
+@media (max-width:576px) {
+  body main .sidebar2:has(.topic-posts) .post__aside {
+    padding: 8px; grid-template-columns: 44px auto auto minmax(0,1fr); gap: 3px 8px; align-items: center;
+    & .post__avatar { width: 42px; height: 42px; box-sizing: border-box }
+    & .post__author { text-align: left; font-size: 13px }
+    & dl { gap: 4px; font-size: 11px }
   }
 }
