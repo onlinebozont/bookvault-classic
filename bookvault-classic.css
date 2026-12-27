@@ -1,4 +1,4 @@
-/* BookVault Classic · Pergamen · 1.10.1
+/* BookVault Classic · Pergamen · 1.11.0
    A meglévő UNIT3D téma fölé készült. A lista nézetet használd.
    Helyi használat: csak a bookvault.cc domainre érvényes stílusként.
    A színek, a tartalomszélesség és a sorköz itt állíthatók. */
@@ -1491,4 +1491,82 @@ body main .sidebar2:has(.topic-posts) {
     & .post__author { text-align: left; font-size: 13px }
     & dl { gap: 4px; font-size: 11px }
   }
+}
+
+
+/* A BookVault adatlap közös fülei, a jogosultságtól függő lapokkal együtt. */
+body main [role="tablist"]:has(#bv-tab-description) {
+  display: flex; flex-wrap: wrap; gap: 1px; margin: 0; padding: 1px;
+  background: var(--bv-rule) !important; border: 0; border-radius: 0;
+}
+body main [role="tab"][id^="bv-tab-"] {
+  flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px; margin: 0; padding: 8px 11px; min-height: 36px; box-sizing: border-box;
+  font: bold 12px/1.4 var(--bv-font); white-space: nowrap;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  color: var(--bv-ink) !important; background: var(--bv-bar) !important;
+  opacity: 1 !important; text-shadow: none; -webkit-text-fill-color: currentColor;
+  & > :is(span,small,b,em) {
+    background: var(--bv-light) !important; color: var(--bv-ink) !important;
+    font: bold 11px/16px var(--bv-font); font-variant-numeric: tabular-nums;
+    border: 1px solid #ab977f; border-radius: 3px; padding: 0 5px; margin: 0;
+    opacity: 1 !important; -webkit-text-fill-color: currentColor;
+  }
+  &:hover { background: var(--bv-hover) !important; color: var(--bv-red) !important }
+  &:focus-visible { outline: 2px solid var(--bv-blue); outline-offset: -3px }
+}
+body main [role="tablist"]:has(#bv-tab-description) [role="tab"][aria-selected="true"] {
+  color: var(--bv-light) !important; background: linear-gradient(#91372c,#6a201a) !important;
+  box-shadow: inset 0 -3px #dca765 !important;
+  & > :is(span,small,b,em) { background: #ffebc1 !important; color: #612319 !important; border-color: #ffebc1 }
+  &:focus-visible { outline-color: white }
+}
+body main [role="tabpanel"][id^="bv-panel-"], body main :has(> #bv-panel-description):not(:has(> header h1)) {
+  background: var(--bv-row) !important; color: var(--bv-ink) !important;
+  border-radius: 0 !important; box-shadow: none;
+}
+body main [role="tabpanel"][id^="bv-panel-"] {
+  box-sizing: border-box; min-width: 0; max-width: 100%; padding: 14px;
+  border: var(--bv-edge); border-top: 0; overflow-wrap: anywhere;
+}
+body main :is(#bv-panel-files,#bv-panel-peers,#bv-panel-staff,#bv-panel-comments) {
+  --bbcode-input-bg: var(--bv-band); --bbcode-input-border-radius: 0; --bbcode-input-border: var(--bv-edge);
+  & :is(h2,h3,h4,h5,legend,header,dt,dd,label,time,small,p):not(.bbcode-rendered *) {
+    color: var(--bv-ink) !important; text-shadow: none; opacity: 1;
+  }
+  & :is(h2,h3):not(.bbcode-rendered *) { font: bold 18px/1.4 Georgia,serif }
+  & :is(textarea,select,input:not([type="checkbox"],[type="radio"],[type="submit"])) {
+    color: var(--bv-ink) !important; background: var(--bv-light) !important; border: var(--bv-edge); border-radius: 1px;
+    &::placeholder { color: var(--bv-muted); opacity: 1 }
+  }
+  & .bbcode-input__tab-label { color: var(--bv-ink) !important }
+  & .bbcode-input__tab-input:checked + label { background: var(--bv-light); color: var(--bv-red) !important; border-color: var(--bv-red) }
+}
+body main :is(#bv-panel-files,#bv-panel-peers,#bv-panel-staff) {
+  & :is(div,span,strong,summary,i):not(a *,button *,dialog *) { color: var(--bv-ink) !important; text-shadow: none }
+  & a[href*="/users/"] { filter: brightness(.61) }
+}
+body main :is(#bv-panel-files,#bv-panel-peers) {
+  overflow-x: auto;
+  & table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+  & table :is(th,td) {
+    color: var(--bv-ink) !important; background: var(--bv-paper) !important;
+    font: 12px/1.5 var(--bv-font); border: 1px solid #c9bba8; padding: 7px 8px;
+  }
+  & table tr:nth-child(even) td { background: #eee5d7 !important }
+  & table tr:hover td { background: var(--bv-hover) !important }
+  & table th { font-weight: bold; background: var(--bv-title) !important }
+  & table :is(th,td):last-child { white-space: nowrap; text-align: right }
+}
+body main #bv-panel-comments :is(.panelV2,.panel__body) { background: var(--bv-row) !important; color: var(--bv-ink) !important }
+body main #bv-panel-staff :is(a[href$="/edit"],button:not(dialog *)) {
+  background: var(--bv-bar) !important; color: var(--bv-ink) !important; border: var(--bv-edge); border-radius: 2px;
+  &:hover { color: var(--bv-red) !important; background: var(--bv-hover) !important }
+}
+@media (max-width:767px) {
+  body main [role="tablist"]:has(#bv-tab-description) [role="tab"] {
+    flex: 1 1 95px; min-height: 42px; padding: 8px 4px; font-size: 12px; gap: 4px;
+  }
+  body main [role="tabpanel"][id^="bv-panel-"] { padding: 9px }
+  body main #bv-panel-peers table { min-width: 540px }
 }
