@@ -1,4 +1,4 @@
-/* BookVault Classic · Pergamen · 1.11.1
+/* BookVault Classic · Pergamen · 1.11.2
    A meglévő UNIT3D téma fölé készült. A lista nézetet használd.
    Helyi használat: csak a bookvault.cc domainre érvényes stílusként.
    A színek, a tartalomszélesség és a sorköz itt állíthatók. */
@@ -1585,3 +1585,15 @@ body main #bv-panel-peers td :is(progress,[role="progressbar"],[class*="progress
 body main #bv-panel-description a[href*="/users/"] { filter: brightness(.64) }
 body main #bv-panel-description .bbcode-rendered { max-width: 100%; width: 100% }
 body main #bv-panel-comments :is(h2,h3) { font: bold 18px/1.4 Georgia,serif !important }
+
+/* A műveletcsoport feliratát a lista pszeudoeleme rajzolja. */
+body main #bv-panel-staff :is(ul,ol,li,menu),
+body main #bv-panel-staff :is(ul,ol,li,menu)::before,
+body main #bv-panel-staff :is(ul,ol,li,menu)::after {
+  color: var(--bv-ink) !important; -webkit-text-fill-color: var(--bv-ink) !important;
+  opacity: 1 !important; text-shadow: none !important;
+}
+body main #bv-panel-staff button { -webkit-text-fill-color: currentColor }
+body main #bv-panel-peers table tbody td:nth-child(2) :is(div,span)[style*="width"] {
+  background-color: var(--bv-up) !important;
+}
