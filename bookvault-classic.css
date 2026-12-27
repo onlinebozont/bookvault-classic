@@ -1,4 +1,4 @@
-/* BookVault Classic · Pergamen · 1.11.0
+/* BookVault Classic · Pergamen · 1.11.1
    A meglévő UNIT3D téma fölé készült. A lista nézetet használd.
    Helyi használat: csak a bookvault.cc domainre érvényes stílusként.
    A színek, a tartalomszélesség és a sorköz itt állíthatók. */
@@ -1570,3 +1570,18 @@ body main #bv-panel-staff :is(a[href$="/edit"],button:not(dialog *)) {
   body main [role="tabpanel"][id^="bv-panel-"] { padding: 9px }
   body main #bv-panel-peers table { min-width: 540px }
 }
+
+/* A kezelőfelület alcímei és a részletes partnerlista hivatkozása. */
+body main #bv-panel-staff *:not(dialog,dialog *,button,button *,a,a *) {
+  color: var(--bv-ink) !important; -webkit-text-fill-color: currentColor; text-shadow: none; opacity: 1;
+}
+body main #bv-panel-peers a:not([href*="/users/"]), body main #bv-panel-peers a[href$="/peers"] {
+  color: var(--bv-blue) !important; text-decoration: underline; text-underline-offset: 3px; font-weight: bold;
+}
+body main #bv-panel-peers a[href$="/peers"]:hover { color: var(--bv-red) !important }
+body main #bv-panel-peers td :is(progress,[role="progressbar"],[class*="progress-bar"],[class*="progress__bar"]) {
+  accent-color: var(--bv-up); filter: brightness(.7) saturate(.8);
+}
+body main #bv-panel-description a[href*="/users/"] { filter: brightness(.64) }
+body main #bv-panel-description .bbcode-rendered { max-width: 100%; width: 100% }
+body main #bv-panel-comments :is(h2,h3) { font: bold 18px/1.4 Georgia,serif !important }
