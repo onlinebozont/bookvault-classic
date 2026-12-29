@@ -1,7 +1,6 @@
-/* BookVault Classic · Pergamen · 1.11.2
-   A meglévő UNIT3D téma fölé készült. A lista nézetet használd.
-   Helyi használat: csak a bookvault.cc domainre érvényes stílusként.
-   A színek, a tartalomszélesség és a sorköz itt állíthatók. */
+/* BookVault Classic · Parchment · 1.11.3
+   Designed for the UNIT3D list view on bookvault.cc.
+   Adjust colors, content width and spacing below. */
 :root {
   color-scheme: light;
   --bv-paper: #faf7ed;
@@ -28,7 +27,7 @@
     radial-gradient(#79553924 .65px, transparent .9px) 3px 3px/6px 6px var(--bv-paper);
 }
 
-/* Az alapfelület, a menük, az adatlapok és az űrlapok közös színei. */
+/* Shared colors for navigation, detail pages and forms. */
 html:root, body {
   --body-bg: var(--bv-paper);
   --body-fg: var(--bv-ink);
@@ -224,7 +223,7 @@ body a:hover { color: var(--bv-red); text-decoration: underline }
 body :is(button,input,select,textarea) { font-family: var(--bv-font) }
 body :focus-visible { outline: 2px solid var(--bv-blue) !important; outline-offset: 1px }
 
-/* Fejléc. A valódi főoldallink, gyorskereső és a lenyíló menük megmaradnak. */
+/* Keep the native home link, quick search and dropdown menus. */
 body .top-nav { background: var(--bv-texture); box-shadow: none; padding: 0 7px }
 body .top-nav__branding { gap: 6px; color: var(--bv-ink); text-decoration: none }
 body .top-nav__branding:has(.top-nav__site-logo) > :is(img,i,svg) { display: none }
@@ -242,8 +241,7 @@ body .top-nav__main-menus .top-nav__dropdown > a {
   font: bold 13px/1.4 var(--bv-font); padding: 6px 9px;
   text-decoration: underline dotted var(--bv-red); text-underline-offset: 3px; border-radius: 0;
 }
-/* A logó valódi főoldalhivatkozása a menüsor elejéről is elérhető.
-   A Home az első menüpont mellé igazodik, a helyét a menüsorban előre lefoglaljuk. */
+/* Reserve space for Home next to the first menu item and reuse the logo link. */
 body .top-nav { --bv-home-width: 70px }
 body .top-nav .top-nav__main-menus > .top-nav__dropdown:first-child { anchor-name: --bv-first-menu }
 body .top-nav:has(.top-nav__main-menus > .top-nav__dropdown:first-child) a.top-nav__branding[href]::after {
@@ -258,7 +256,7 @@ body .top-nav:has(.top-nav__main-menus) a.top-nav__branding:is(:hover,:focus-vis
 }
 body .top-nav a.top-nav__branding:focus-visible::after { outline: 2px solid var(--bv-blue); outline-offset: -2px }
 @media (min-width: 768px) {
-  /* A menü és a logó közös viszonyítási pontja a teljes fejléc. */
+  /* Position the logo and menu relative to the header. */
   body .top-nav:not(.mobile) .top-nav__left,
   body .top-nav:not(.mobile) a.top-nav__branding { position: static }
   body .top-nav:not(.mobile) .top-nav__left::before,
@@ -313,7 +311,7 @@ body .top-nav :is(.ratio-bar__buffer,.ratio-bar__ratio) i { color: var(--bv-blue
     background: var(--bv-bar); border: var(--bv-edge); gap: 3px 10px; padding: 2px 9px;
   }
   body .top-nav .top-nav__ratio-bar, body .top-nav .top-nav__icon-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 12px; margin: 0; font-size: 11px }
-  /* A BookVault külön sávban tartja a statisztikát a profilkép mellett. */
+  /* Keep account statistics beside the avatar. */
   body .top-nav:not(.mobile):has(> .top-nav__ratio-bar) {
     grid-template: "left left" 68px "ratio-bar right" auto "menus menus" auto / minmax(0,1fr) auto;
     gap: 0; box-sizing: border-box; padding-inline: 8px;
@@ -343,7 +341,7 @@ body marquee, body > header .marquee {
 body > header .marquee { margin-inline: 8px; padding-block: 3px; border-bottom: 1px dotted var(--bv-rule) }
 body > header .marquee :is(a,span,strong,div) { font-size: 11px }
 
-/* Keresősáv és a szűrők. A megnyitást továbbra is az oldal kezeli. */
+/* BookVault controls the search bar and filter panel. */
 body .page__torrents, body .torrent-search__component { gap: 7px; margin: 0; min-width: 0 }
 body main .torrent-search__component .torrent-search__filters,
 body main .torrent-search__component .torrent-search__results { margin: 0; width: auto; min-width: 0 }
@@ -394,8 +392,7 @@ body .pagination a { text-decoration: underline dotted var(--bv-red) }
 body .pagination .pagination__current { color: var(--bv-red); background: transparent }
 body .pagination .pagination__next::before, body .pagination .pagination__previous::after { content: none !important }
 
-/* A nagy képernyős listát a natív oszlopokhoz igazítjuk.
-   A borító, a pontszám és az egyéb választható oszlopok is megmaradnak. */
+/* Align desktop results with the native columns, including optional covers and ratings. */
 body .data-table { --data-table-padding: var(--bv-padding); font: 12px/1.35 var(--bv-font); border-collapse: collapse; font-variant-numeric: tabular-nums }
 body .data-table :is(th,td) { border: var(--bv-edge); vertical-align: middle }
 body .data-table > thead > tr > th { background: var(--bv-title); color: var(--bv-ink); font-size: 11px; padding: 5px 7px }
@@ -451,7 +448,7 @@ body .data-table td[class*="torrent-activity-indicator--"] { text-shadow: none; 
   body .torrent-search--list__results .torrent-search--list__name { flex: 1 1 100%; min-width: 0 }
 }
 
-/* Főoldal, üzenőfal, lábléc. A teljes képernyős csevegő külön működik. */
+/* Home page, shoutbox and footer. Full-screen chat has its own layout. */
 body .chatbox__chatroom { height: 355px; max-height: 72vh }
 body .chatbox--fullscreen .chatbox__chatroom { height: 100%; max-height: none }
 body .chatroom__messages { gap: 0; padding: 0 6px }
@@ -483,8 +480,7 @@ body > footer { background: var(--bv-band); color: var(--bv-ink); border-top: va
   body .torrent-search--list__buttons .form__standard-icon-button { min-width: 34px; min-height: 34px }
 }
 
-/* A beágyazott kategóriarajzok csak a főoldalon jelennek meg.
-   Ha egy korlátozó böngésző nem tölti be őket, az eredeti ikon látszik. */
+/* Use the original icons if the browser blocks the embedded home page artwork. */
 :root {
   --bv-emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 50'%3E%3Cdefs%3E%3ClinearGradient id='bv-brass' x2='0' y2='1'%3E%3Cstop stop-color='%23fff5a2'/%3E%3Cstop offset='.48' stop-color='%23edbb49'/%3E%3Cstop offset='1' stop-color='%23a95b0c'/%3E%3C/linearGradient%3E%3ClinearGradient id='bv-leaf' x2='0' y2='1'%3E%3Cstop stop-color='%23fffef0'/%3E%3Cstop offset='.62' stop-color='%23f8e6bd'/%3E%3Cstop offset='1' stop-color='%23c59b65'/%3E%3C/linearGradient%3E%3ClinearGradient id='bv-ruby' x2='.28' y2='1'%3E%3Cstop stop-color='%23f69b72'/%3E%3Cstop offset='.4' stop-color='%23bf4632'/%3E%3Cstop offset='1' stop-color='%23721d19'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg stroke='%233b241b' stroke-linejoin='round'%3E%3Cpath d='M2 9Q18 7 33 16Q47 7 64 9L63 43Q47 40 37 46Q33 49 29 46Q19 40 3 43Z' fill='url(%23bv-ruby)' stroke-width='2.1'/%3E%3Cpath d='M5 8Q18 6 33 15Q48 6 61 8V39Q45 37 33 44Q21 37 5 39Z' fill='%23d2a662' stroke-width='1.5'/%3E%3Cpath d='M8 3Q22 2 33 12Q44 2 58 3V35Q44 34 33 42Q22 34 8 35Z' fill='url(%23bv-leaf)' stroke-width='1.7'/%3E%3Cpath d='M33 12V42M9 35Q21 34 33 42Q45 34 58 35' fill='none' stroke='%2399643c'/%3E%3Cpath d='M11 8Q22 8 29 14M11 12Q22 12 29 18M11 16Q22 16 29 22M11 20Q22 20 29 26M11 24Q22 24 29 30M11 28Q22 28 29 34M55 8Q44 8 37 14M55 12Q44 12 37 18M55 16Q44 16 37 22M55 20Q44 20 37 26M55 24Q44 24 37 30M55 28Q44 28 37 34' stroke='%23af8352' stroke-width='1' fill='none'/%3E%3Cpath d='M47 6L53 5V24L50 21L47 25Z' fill='%23a4332a' stroke-width='.8'/%3E%3Ccircle cx='33' cy='27' r='11.5' fill='url(%23bv-brass)' stroke-width='1.5'/%3E%3Ccircle cx='33' cy='27' r='9' stroke='%23fff0a5' fill='none'/%3E%3Cpath d='M31.4 27a3.3 3.3 0 1 1 3.2 0L36 33H30Z' fill='%23422717'/%3E%3C/g%3E%3C/svg%3E");
   --bv-ebook: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 32'%3E%3Cdefs%3E%3ClinearGradient id='bv-leaf' x2='0' y2='1'%3E%3Cstop stop-color='%23fffef0'/%3E%3Cstop offset='.62' stop-color='%23f8e6bd'/%3E%3Cstop offset='1' stop-color='%23c59b65'/%3E%3C/linearGradient%3E%3ClinearGradient id='bv-ruby' x2='.28' y2='1'%3E%3Cstop stop-color='%23f69b72'/%3E%3Cstop offset='.4' stop-color='%23bf4632'/%3E%3Cstop offset='1' stop-color='%23721d19'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg stroke-linejoin='round' stroke='%23402016' stroke-width='1.3'%3E%3Cpath d='M3 7L22 2L30 6L31 26L12 31L3 27Z' fill='%23913426'/%3E%3Cpath d='M5 7L22 3L29 6L11 11Z' fill='url(%23bv-leaf)'/%3E%3Cpath d='M10 10L30 5L31 26L11 31Z' fill='url(%23bv-ruby)'/%3E%3Cpath d='M4 8L10 10L11 31L4 27Z' fill='%2377271e'/%3E%3Cpath d='M5 11L9 12M5 13L9 14M6 23L10 24M6 25L10 26M13 12L28 8L29 24L14 28Z' fill='none' stroke='%23ffe494' stroke-width='1'/%3E%3C/g%3E%3Cpath d='M15.5 16Q18 14 21 15Q23 12 26 13L26 21Q23 20 21 23Q18 21 16 23Z' fill='%23ffe1a0'/%3E%3Cpath d='M21 15L21 23' stroke='%23a86139'/%3E%3C/svg%3E");
@@ -502,7 +498,7 @@ body .page__home .torrent-search--list__category i:is([class*="fa-book"],[class*
   content: ""; position: absolute; inset: 0; opacity: 1; background: var(--bv-illustration) center / contain no-repeat;
 }
 
-/* A UNIT3D a lista alapmargóját széles képernyőn negatívra állítja. */
+/* Override the negative list margin that UNIT3D applies on wide screens. */
 body main .page__torrents.torrent-search__component,
 body main .page__torrents:not(:has(.torrent-search--grouped__results)) { margin: 0 !important }
 body main .torrent-search--list__buttons > div { padding: 0; gap: 2px; min-width: 46px }
@@ -530,7 +526,7 @@ body .page__home .torrent-search--list__resolution-and-type { line-height: 1.1 }
   body main .torrent-search--list__results .data-table thead tr { flex-wrap: wrap }
 }
 
-/* Főoldal – a különálló böngésző és a teljes képernyős chat saját elrendezést használ. */
+/* Keep home page layout rules separate from browse and full-screen chat. */
 body main.page__home {
   --bv-frame: 1px solid #857260;
   --bv-divider: 1px solid #bcae9c;
@@ -586,7 +582,7 @@ body main.page__home {
   background: var(--bv-light); color: var(--bv-red); font-weight: bold; box-shadow: inset 0 -2px var(--bv-red);
 }
 
-/* Az összecsukott hírsáv mellett elfér a kereső. Kinyitva a hírek teljes sort kapnak. */
+/* Let expanded news span the full row and collapsed news share space with search. */
 .page__home .blocks__news > .panel__header { min-height: 39px; border-bottom: 0 }
 .page__home .blocks__news .panel__heading::before {
   content: ""; display: inline-block; vertical-align: middle; width: 20px; height: 20px;
@@ -612,7 +608,7 @@ body main.page__home {
 }
 .page__home .compact-search .compact-search__visible-default > button:hover { background: var(--bv-hover) }
 
-/* Az üzenetek egyenletes sorok. A név és az idő külön oszlopban olvasható. */
+/* Align names and timestamps in separate chat columns. */
 .page__home .chatbox:not(.chatbox--fullscreen) { height: auto; align-self: stretch; display: flex; flex-direction: column }
 .page__home .chatbox:not(.chatbox--fullscreen) .chatbox__chatroom {
   height: var(--bv-chat-height); max-height: none; min-height: 0; flex: 1 1 var(--bv-chat-height);
@@ -653,7 +649,7 @@ body main.page__home {
 }
 .page__home .chatroom__new-message .form__label { font-size: 11px; color: var(--bv-muted); background: var(--bv-light) }
 
-/* Könyvajánló. A feltöltött borító teljes egészében látható marad. */
+/* Show the full cover in book recommendations. */
 .page__home .blocks__random-media { align-self: stretch; display: flex; flex-direction: column; height: auto }
 .page__home .blocks__random-media > .panel__body {
   flex: 1; display: grid; padding: 7px; background: var(--bv-band); min-width: 0;
@@ -705,7 +701,7 @@ body main.page__home {
 }
 .page__home .random-upload .random-upload__button:hover { background: var(--bv-hover); text-decoration: underline }
 
-/* Az online névsorban a színes rangikon mellett sötét felirat marad. */
+/* Keep names readable next to colored rank icons. */
 .page__home > article > .blocks__online { order: 2 }
 .page__home .blocks__online .panel__body { background: var(--bv-row); padding: 9px 12px }
 .page__home .blocks__online .panel__body > ul {
@@ -726,7 +722,7 @@ body main.page__home {
 }
 .page__home .blocks__online .user-tag__link:hover { -webkit-text-fill-color: var(--bv-red) }
 
-/* A toplista saját táblázatát és az eredeti füleket használjuk. */
+/* Use the original leaderboard table and tabs. */
 .page__home .blocks__top-torrents .data-table-wrapper { padding: 5px; background: var(--bv-band); overflow-x: auto }
 .page__home .blocks__top-torrents .data-table { border-collapse: collapse; width: 100% }
 .page__home .blocks__top-torrents .data-table > tbody > tr:nth-child(odd) > td { background: var(--bv-light) }
@@ -789,7 +785,7 @@ body main.page__home {
   .page__home .blocks__top-torrents .data-table-wrapper { padding: 0; min-width: 0; max-width: 100%; margin-inline: 0 }
 }
 
-/* A közös lábléc minden oldalon a tartalom két széléhez igazodik. */
+/* Align the footer with the page content. */
 body > footer.footer {
   position: static; box-sizing: border-box; width: calc(100% - 16px); max-width: calc(var(--bv-width) - 16px);
   margin: 3px auto 12px; padding: 10px 13px 6px; border: var(--bv-edge);
@@ -830,8 +826,7 @@ body > footer.footer :is(.footer__stats,.footer__copyright,.footer__icons) { fon
   body > footer.footer .footer__sub-footer { gap: 5px; overflow-wrap: anywhere }
 }
 
-/* Az események a két menüsor alatt, a tartalom felett maradnak.
-   A visszaszámlálót és a lejáratot továbbra is az oldal kezeli. */
+/* Keep event notices below navigation. BookVault controls countdowns and expiry. */
 body:has(> .alerts .special-event-alert) {
   display: flex; flex-direction: column; align-items: stretch;
 }
@@ -865,7 +860,7 @@ body .special-event-alert .alert__content > div :is(strong,b,span,time,div,a) {
 body .special-event-alert .alert__content > div :is(strong,b) { font-weight: bold !important }
 body .special-event-alert .alert__content > div img { display: none }
 
-/* A profil fülei adják az almenü helyét. A fül és a lista között nincs hézag. */
+/* Anchor profile dropdowns to their tabs without a gap. */
 body .secondary-nav:has(.nav-tab-menu) { position: relative; z-index: 2; overflow: visible }
 body .secondary-nav .nav-tabsV2:has(.nav-tab-menu) {
   display: flex; position: relative; justify-content: center; overflow: visible; flex-wrap: wrap;
@@ -911,8 +906,7 @@ body .secondary-nav .nav-tabsV2:has(> .nav-tab-menu:hover) > .nav-tab-menu:not(:
   body .secondary-nav .nav-tab-menu__items :is(.nav-tab__link,.nav-tab--active__link) { padding-block: 9px }
 }
 
-/* A böngésző összecsukott szűrőiből a kategória és a típus azonnal elérhető.
-   A szűrőgomb a teljes eredeti űrlapot nyitja. A kiválasztott jelölőnégyzetek láthatóak maradnak. */
+/* Keep category and type visible when filters are collapsed. The button opens the full form. */
 body main .torrent-search__component .torrent-search__filters {
   box-sizing: border-box; padding: 7px 10px 9px; border-block: 1px dotted var(--bv-rule);
   background: var(--bv-paper); border-radius: 0;
@@ -926,7 +920,6 @@ body .torrent-search__component > .torrent-search__filters .compact-search__visi
   padding: 4px 10px; height: 29px; font: bold 11px/1.2 var(--bv-font); border: var(--bv-edge); border-radius: 0;
 }
 body .torrent-search__component > .torrent-search__filters .compact-search__visible-default > button::after { content: "Filters" }
-html:lang(hu) body .torrent-search__component > .torrent-search__filters .compact-search__visible-default > button::after { content: "Szűrők" }
 body .torrent-search__component > .torrent-search__filters .compact-search__visible-default > button:hover { color: var(--bv-red); background: var(--bv-hover) }
 body .torrent-search__component > .torrent-search__filters .form__group :is(.form__text,.form__select,.form__fieldset) {
   border-radius: 0; border: var(--bv-edge); box-shadow: none;
@@ -974,7 +967,7 @@ body .torrent-search__component > .torrent-search__filters .form__fieldset .form
   body .torrent-search__component > .torrent-search__filters > form[style*="display: none"] .form__checkbox { margin: 0 }
 }
 
-/* A böngésző eredeti kategóriaikonjait és borítóit a BookVault méretezi. */
+/* Use native category icon and cover sizes. */
 body main .torrent-search--list__results {
   --bv-list-line: 1px solid #66584c; --bv-list-heading: #b8a38e;
   --bv-list-row: #d8ccbf; --bv-list-even: #d2c4b6; --bv-author: clamp(114px,12vw,138px);
@@ -1012,7 +1005,7 @@ body main .torrent-search--list__results .torrent-search--list__name:hover { tex
     white-space: normal; width: 9%; min-width: 78px;
   }
 }
-/* A név a szerver eredeti profilhivatkozása marad. Keskeny nézetben újra a cím alatt van helye. */
+/* Keep the original profile link below the title on narrow screens. */
 @media (min-width: 900px) {
   body main .torrent-search--list__results table:has(.torrent-search--list__uploader) > thead > tr::after,
   body main .torrent-search--list__results table:has(.torrent-search--list__uploader) > tbody > tr:has(.torrent-search--list__overview)::after {
@@ -1022,9 +1015,6 @@ body main .torrent-search--list__results .torrent-search--list__name:hover { tex
   body main .torrent-search--list__results table:has(.torrent-search--list__uploader) > thead > tr::after {
     content: "Uploader"; vertical-align: middle; text-align: center; font: bold 11px/1.35 var(--bv-font);
     background: var(--bv-list-heading); color: var(--bv-ink);
-  }
-  html:lang(hu) body main .torrent-search--list__results table:has(.torrent-search--list__uploader) > thead > tr::after {
-    content: "Feltöltő";
   }
   body main .torrent-search--list__results .data-table > tbody > tr:has(.torrent-search--list__uploader) { position: relative }
   body main .torrent-search--list__results .data-table .torrent-search--list__overview,
@@ -1041,7 +1031,7 @@ body main .torrent-search--list__results .torrent-search--list__name:hover { tex
   }
 }
 
-/* Világos pergamen sötét alaptéma mellett is. */
+/* Keep the parchment background light with a dark base theme. */
 html:root body main :is(.panel__heading,.panel__heading a,.panel__heading span,.panel__header h2,.panel__header h3,.panel__heading--centered),
 body main .data-table :is(th,td) time, body .secondary-nav .breadcrumbsV2 {
   color: var(--bv-ink) !important; -webkit-text-fill-color: currentColor; text-shadow: none !important;
@@ -1053,7 +1043,7 @@ body main .chatbox-message__content a { color: var(--bv-blue); overflow-wrap: an
 body .secondary-nav .nav-tab--active__link { text-decoration-color: var(--bv-red) }
 body main .torrent-search--list__buttons > div { flex-wrap: nowrap }
 
-/* Összefüggő menüsor és azonos méretű aktív lapok. */
+/* Align active tabs with the navigation bar. */
 body header .top-nav__dropdown > ul {
   background: var(--bv-light); color: var(--bv-ink); padding: 3px; border: 1px solid var(--bv-muted);
   border-radius: 0; box-shadow: 2px 3px 7px #30251f33; gap: 0;
@@ -1088,7 +1078,7 @@ body header .top-nav__dropdown > ul > li :is(a,button):hover { background: var(-
   body header .top-nav .top-nav__main-menus > li > ul > li > a i { height: 20px; line-height: 20px }
 }
 
-/* A borító adataiból a lista kategóriája és fájltípusa. */
+/* Show category and file type in the cover column. */
 body main .torrent-search--list__results {
   --bv-preview-width: min(230px,46vw,40dvh); --bv-preview-height: min(360px,60dvh);
   --bv-symbol: "\f02d"; --bv-format: "";
@@ -1113,7 +1103,7 @@ body main .torrent-search--list__results .torrent-search--list__format:has(img[a
 body main .torrent-search--list__results .torrent-search--list__format :is(div,a,figure):has(img[alt][title]) { display: contents !important }
 body main .torrent-search--list__results .torrent-search--list__format img[alt][title] { display: none !important }
 
-/* A pluszjel külön áll a hozzászólásoktól, és csak a hozzá tartozó képet mutatja. */
+/* Keep cover previews separate from comments. */
 body main .torrent-search--list__results .torrent-icons a[href$="#comments"]:has(:is([class*="plus"],[title="Be the first to comment"])) { display: none !important }
 body main .torrent-search--list__results tr:has(.torrent-search--list__format img[alt][title]) .torrent-icons {
   display: inline-flex; align-items: center; pointer-events: none;
@@ -1138,7 +1128,7 @@ body main .torrent-search--list__results tr:has(.torrent-icons:hover):not(:has(.
   box-shadow: 2px 4px 14px #23160866; z-index: 60; pointer-events: none;
 }
 
-/* Balra a könyves fejléc, jobbra a profil és két sor adat. */
+/* Place branding on the left and account details on the right. */
 @media (min-width: 930px) {
   body header .top-nav:not(.mobile):has(> .top-nav__ratio-bar) {
     --bv-home-width: 100px;
@@ -1179,7 +1169,7 @@ body main .torrent-search--list__results tr:has(.torrent-icons:hover):not(:has(.
   body header .top-nav .top-nav__ratio-bar > li:not(:first-child) > a:hover { color: var(--bv-red); text-decoration: underline }
   body header .top-nav .top-nav__ratio-bar > li:nth-child(3) > a { color: var(--bv-up) }
   body header .top-nav .top-nav__ratio-bar > li:nth-child(4) > a { color: var(--bv-down) }
-  /* A név és a rangjelvény színét a BookVault kezeli. */
+  /* Preserve BookVault rank colors and badges. */
   body header .top-nav .top-nav__ratio-bar > li:first-child {
     background: transparent; padding: 1px 0; font-size: 12px;
   }
@@ -1196,7 +1186,7 @@ body main .torrent-search--list__results tr:has(.torrent-icons:hover):not(:has(.
   body header .top-nav .top-nav__ratio-bar > li:nth-child(7) i { color: var(--bv-red) }
   body header .top-nav .top-nav__ratio-bar > li:is(:nth-child(8),:nth-child(9)) i { color: #825416 }
   body header .top-nav .top-nav__ratio-bar > li:not(:first-child):hover { background: var(--bv-hover) }
-  /* A meglévő címkékből az aktuális nyelv és a pontos pontszám is megmarad. */
+  /* Keep localized labels and exact point totals. */
   body header .top-nav .top-nav__ratio-bar :is(li[title],a[title]) { position: relative }
   body header .top-nav .top-nav__ratio-bar :is(li[title]:not(:has(a[title]:is(:hover,:focus-visible))),a[title]):is(:hover,:focus-within)::after {
     content: attr(title); position: absolute; top: calc(100% + 4px); left: 0; z-index: 20;
@@ -1211,7 +1201,7 @@ body main .torrent-search--list__results tr:has(.torrent-icons:hover):not(:has(.
 }
 
 
-/* Könyvadatlap – a böngészőlista és a rangszínek külön maradnak. */
+/* Book details. Preserve list styles and rank colors. */
 body main:has(a[href*="/torrents/download/"]):has(a[href$="/peers"]):not(:has(.torrent-search__component)) {
   & :is(h1,h2,h3,h4,dt,dd,time,[role="tab"]) {
     color: var(--bv-ink) !important; text-shadow: none; opacity: 1;
@@ -1237,7 +1227,7 @@ body main:has(a[href*="/torrents/download/"]):has(a[href$="/peers"]):not(:has(.t
     font: bold 11px/1.4 var(--bv-font);
   }
   & li time { color: var(--bv-muted) !important }
-  /* Egyetlen közös keret az öt mutató körül. */
+  /* Group the five statistics in a single frame. */
   & :has(> a[href$="/peers"]):has(> a[href$="/history"]) {
     background: var(--bv-band) !important; border: var(--bv-edge);
     gap: 1px; padding: 0; border-radius: 0; box-shadow: none;
@@ -1268,7 +1258,7 @@ body main:has(a[href*="/torrents/download/"]):has(a[href$="/peers"]):not(:has(.t
   }
 }
 
-/* Fórumjegyzék – a számlálók és a legutóbbi hozzászólás közös oszlophatárokkal. */
+/* Align forum counters and latest posts. */
 body main .sidebar2:has(.subforum-listings) {
   display: flex; flex-direction: column; gap: 8px;
   & > :is(div,aside) { width: 100%; max-width: none !important; min-width: 0; gap: 8px; flex: none; box-sizing: border-box }
@@ -1315,7 +1305,7 @@ body main .subforum-listings {
   body main .subforum-listings dl { padding-left: 8px }
 }
 
-/* Témaoldal – a linkelt hozzászólást a böngésző célpontja jelöli. */
+/* Highlight the linked forum post. */
 body:has(main .topic-posts) header .top-nav .top-nav__main-menus > li:nth-child(2) > a {
   background: linear-gradient(#89362b,#64241e) !important; color: var(--bv-light) !important;
 }
@@ -1374,7 +1364,7 @@ body main .sidebar2:has(.topic-posts) {
   }
 }
 
-/* Telefonos nézet – a menü nyitását és a szűrőket továbbra is a BookVault kezeli. */
+/* Mobile navigation and filters remain under BookVault control. */
 @media (max-width:767px) {
   body { --bv-tap: 42px; -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
   body > :is(header,main,footer,.alerts), body main :is(.panelV2,.panel__body,.panel__header,.form__group,.sidebar2,.sidebar2 > *) {
@@ -1431,7 +1421,7 @@ body main .sidebar2:has(.topic-posts) {
   body > footer.footer .footer__section-list :is(a,button) { display: inline-block; padding-block: 6px; font-size: 13px }
   body > footer.footer .footer__sub-footer { flex-wrap: wrap }
 
-  /* Böngészőlista – külön oszlop a műveleteknek, az alsó sorban a számok és a méret. */
+  /* Reserve a column for actions and move size and counts to the lower row. */
   body main .torrent-search__component > .torrent-search__filters { padding: 6px }
   body main .torrent-search__component > .torrent-search__filters .compact-search__visible-default > :is(button,.form__group input) { height: var(--bv-tap) }
   body main .torrent-search__component .form__fieldset { min-width: 0; max-width: 100%; box-sizing: border-box }
@@ -1455,7 +1445,7 @@ body main .sidebar2:has(.topic-posts) {
     & .data-table tr > td.torrent-search--list__age { white-space: normal }
     & tr:has(.torrent-search--list__format img[alt][title]) .torrent-icons::before { width: 28px; height: 28px; flex-basis: 28px; font-size: 18px }
   }
-  /* Könyvadatlap és fórum. */
+  /* Book details and forums. */
   body main:has(a[href*="/torrents/download/"]):has(a[href$="/peers"]):not(:has(.torrent-search__component)) {
     & :is(aside,figure,[class*="cover"],[class*="poster"]) img:not(.bbcode-rendered *) { max-height: 210px; max-width: 100%; object-fit: contain }
     & :has(> a[href$="/peers"]):has(> a[href$="/history"]) {
@@ -1494,7 +1484,7 @@ body main .sidebar2:has(.topic-posts) {
 }
 
 
-/* A BookVault adatlap közös fülei, a jogosultságtól függő lapokkal együtt. */
+/* Include all detail tabs available to the current user. */
 body main [role="tablist"]:has(#bv-tab-description) {
   display: flex; flex-wrap: wrap; gap: 1px; margin: 0; padding: 1px;
   background: var(--bv-rule) !important; border: 0; border-radius: 0;
@@ -1571,7 +1561,7 @@ body main #bv-panel-staff :is(a[href$="/edit"],button:not(dialog *)) {
   body main #bv-panel-peers table { min-width: 540px }
 }
 
-/* A kezelőfelület alcímei és a részletes partnerlista hivatkozása. */
+/* Management headings and the full peer list link. */
 body main #bv-panel-staff *:not(dialog,dialog *,button,button *,a,a *) {
   color: var(--bv-ink) !important; -webkit-text-fill-color: currentColor; text-shadow: none; opacity: 1;
 }
@@ -1586,7 +1576,7 @@ body main #bv-panel-description a[href*="/users/"] { filter: brightness(.64) }
 body main #bv-panel-description .bbcode-rendered { max-width: 100%; width: 100% }
 body main #bv-panel-comments :is(h2,h3) { font: bold 18px/1.4 Georgia,serif !important }
 
-/* A műveletcsoport feliratát a lista pszeudoeleme rajzolja. */
+/* Use a pseudo-element for the action group label. */
 body main #bv-panel-staff :is(ul,ol,li,menu),
 body main #bv-panel-staff :is(ul,ol,li,menu)::before,
 body main #bv-panel-staff :is(ul,ol,li,menu)::after {
