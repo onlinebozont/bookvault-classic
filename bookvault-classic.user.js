@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BookVault Classic Links
 // @namespace    local.bookvault.classic
-// @version      1.2.0
+// @version      1.2.1
 // @description  Parchment theme, clickable book details and alternate editions for BookVault.
 // @match        https://bookvault.cc/*
 // @homepageURL  https://github.com/onlinebozont/bookvault-classic
@@ -159,7 +159,7 @@
 
   // Bundled copy of bookvault-classic.css for offline styling.
   function classicStyles() {
-    return String.raw`/* BookVault Classic · Parchment · 1.11.3
+    return String.raw`/* BookVault Classic · Parchment · 1.11.4
    Designed for the UNIT3D list view on bookvault.cc.
    Adjust colors, content width and spacing below. */
 :root {
@@ -1747,6 +1747,78 @@ body main #bv-panel-staff :is(ul,ol,li,menu)::after {
 body main #bv-panel-staff button { -webkit-text-fill-color: currentColor }
 body main #bv-panel-peers table tbody td:nth-child(2) :is(div,span)[style*="width"] {
   background-color: var(--bv-up) !important;
+}
+
+/* Home chat: keep formatting controls between the typing indicator and the message field. */
+.page__home .chatbox:not(.chatbox--fullscreen) {
+  & .chatroom__whispers {
+    box-sizing: border-box;
+    height: auto;
+    min-height: 18px;
+    line-height: 16px;
+    padding: 2px 5px;
+  }
+  & .chatroom__new-message {
+    --bv-tool-size: 28px;
+    box-sizing: border-box;
+    min-width: 0;
+    height: auto;
+    padding: 13px 7px 6px;
+    row-gap: 5px;
+    grid-auto-rows: auto;
+  }
+  & .chatroom__new-message :is(menu, [role="toolbar"], [class*="toolbar"], .bbcode-input__icon-bar, div:has(> button + button)):not(button, dialog *, .bbcode-rendered *) {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    margin-block: 0;
+    padding-block: 2px;
+    align-items: center;
+    align-content: center;
+    flex-wrap: wrap;
+    row-gap: 3px;
+  }
+  & .chatroom__new-message :is(menu, [role="toolbar"], .bbcode-input__icon-bar, div:has(> button + button)):not(:has(textarea), [hidden], dialog *, .bbcode-rendered *) {
+    display: flex;
+    margin: 0;
+    padding-inline: 0;
+    gap: 3px;
+    list-style: none;
+  }
+  & .chatroom__new-message :is(menu, .bbcode-input__icon-bar, [role="toolbar"]) > li {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+  }
+  & .chatroom__new-message :is(button[type="button"], .form__standard-icon-button, menu button, [role="toolbar"] button, [class*="toolbar"] button, button:has(> i)):not([hidden], dialog *, .bbcode-rendered *, [type="submit"]) {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    min-width: var(--bv-tool-size);
+    height: var(--bv-tool-size);
+    min-height: var(--bv-tool-size);
+    padding: 0 5px;
+    margin: 0;
+    line-height: 1;
+    & > :is(i,svg) { margin: 0; line-height: 1; vertical-align: middle; top: auto }
+  }
+  & .chatroom__new-message :is(hr, .bbcode-input__icon-separator):not(dialog *, .bbcode-rendered *) {
+    box-sizing: border-box;
+    align-self: center;
+    flex: 0 0 1px;
+    width: 1px;
+    height: 15px;
+    margin: 0 4px;
+    border: 0;
+    background: var(--bv-rule);
+  }
+  @media (max-width: 767px) {
+    & .chatroom__new-message { --bv-tool-size: 36px }
+  }
 }
 `;
   }
